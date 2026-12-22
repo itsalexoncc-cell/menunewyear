@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Новогодний стол 2027 — Меню, Покупки, План, Рецепты</title>
+  <style>
+    :root {
+      --bg-top: #07131e;
+      --bg-mid: #0b2229;
+      --bg-bot: #091520;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.13);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --text: #f5f7fa;
+      --muted: rgba(245, 247, 250, 0.68);
+      --gold: #f4d081;
+      --gold-soft: rgba(244, 208, 129, 0.18);
+      --emerald: #4ade80;
+      --ruby: #fb7185;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(244, 208, 129, 0.12), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.10), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(74, 222, 128, 0.09), transparent 45%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Snowflakes */
+    .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .flake {
+      position: absolute;
+      top: -10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      filter: blur(0.4px);
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(108vh) translateX(var(--drift, 20px));
+      }
+    }
+
+    /* App Shell */
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 110px;
+    }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      padding: 26px 20px 22px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--pill);
+      background: var(--gold-soft);
+      border: 1px solid rgba(244, 208, 129, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(26px, 4.5vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Step Navigation (Top Pills + Floating Mobile Friendly) */
+    .nav-wrap {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      margin-bottom: 22px;
+    }
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 6px;
+      border-radius: var(--pill);
+      background: rgba(10, 24, 34, 0.68);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.38);
+    }
+    .nav a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: var(--pill);
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .nav a .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .nav a.active {
+      color: #0b1620;
+      background: linear-gradient(135deg, #f8e2aa, #e8be66);
+      box-shadow: 0 6px 18px rgba(244, 208, 129, 0.28);
+    }
+    .nav a.active .step-num {
+      background: rgba(11, 22, 32, 0.15);
+      color: #0b1620;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+    .page.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Menu Page */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14.5px;
+      line-height: 1.35;
+    }
+    .menu-item a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--pill);
+      background: var(--gold-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Progress Bar & Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--pill);
+      background: linear-gradient(90deg, #4ade80, #f4d081);
+      transition: width 0.25s ease;
+    }
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+    .btn.active {
+      background: var(--gold);
+      color: #0b1620;
+      border-color: var(--gold);
+    }
+    .btn-danger {
+      color: var(--ruby);
+      border-color: rgba(251, 113, 133, 0.35);
+      background: rgba(251, 113, 133, 0.1);
+    }
+
+    /* Custom Add Input */
+    .add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .add-row input {
+      flex: 1;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border-radius: var(--pill);
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+    .add-row input::placeholder {
+      color: var(--muted);
+    }
+
+    /* Checkable Rows (Shopping & Plan) */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+    }
+    .check-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(244, 208, 129, 0.65);
+      background: transparent;
+      margin: 1px 0 0;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .check-item input[type="checkbox"]:checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+    .check-item input[type="checkbox"]:checked::after {
+      content: "✓";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #062112;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .check-item.done {
+      opacity: 0.56;
+    }
+    .check-item.done .check-text {
+      text-decoration: line-through;
+    }
+    .check-text {
+      font-size: 14.5px;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .check-meta {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .time-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: var(--pill);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    /* Recipes */
+    .recipe-card details {
+      width: 100%;
+    }
+    .recipe-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .recipe-card summary::-webkit-details-marker {
+      display: none;
+    }
+    .recipe-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: var(--pill);
+      white-space: nowrap;
+    }
+    .recipe-body {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .recipe-body h4 {
+      margin: 0 0 8px;
+      color: var(--gold);
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .recipe-body ul, .recipe-body ol {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .recipe-body li {
+      margin-bottom: 5px;
+    }
+
+    /* Step Footer Navigation */
+    .step-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .step-footer a {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: var(--pill);
+      font-size: 14px;
+      font-weight: 600;
+      background: var(--glass-strong);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: all 0.2s ease;
+    }
+    .step-footer a.primary {
+      background: linear-gradient(135deg, #f8e2aa, #e8be66);
+      color: #0b1620;
+      border-color: transparent;
+    }
+
+    @media (max-width: 680px) {
+      .nav a span.label {
+        font-size: 12px;
+      }
+      .nav a {
+        flex-direction: column;
+        gap: 3px;
+        padding: 8px 4px;
+      }
+      .recipe-body {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+
+  <div class="app">
+    <header class="hero">
+      <div class="badge">✨ Новый год 2027 • На 10 человек</div>
+      <h1>Праздничный стол</h1>
+      <p>Интерактивный гид: меню, чек-лист покупок, тайминг и рецепты</p>
+    </header>
+
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Навигация по шагам">
+        <a href="#menu" data-page="menu"><span class="step-num">1</span><span class="label">Меню</span></a>
+        <a href="#shopping" data-page="shopping"><span class="step-num">2</span><span class="label">Покупки</span></a>
+        <a href="#plan" data-page="plan"><span class="step-num">3</span><span class="label">План</span></a>
+        <a href="#recipes" data-page="recipes"><span class="step-num">4</span><span class="label">Рецепты</span></a>
+      </nav>
+    </div>
+
+    <!-- PAGE 1: MENU -->
+    <section class="page" id="page-menu">
+      <div class="menu-grid">
+        <div class="card">
+          <h2 class="card-title">🥂 Закуски <span class="card-subtitle">3 блюда</span></h2>
+          <ul class="menu-list">
+            <li class="menu-item"><span>Рулетики из ветчины с сыром и чесноком</span><a href="#recipes" data-open="r1">Рецепт</a></li>
+            <li class="menu-item"><span>Бутерброды со шпротами и соленым огурцом</span><a href="#recipes" data-open="r2">Рецепт</a></li>
+            <li class="menu-item"><span>Бутерброды с сельдью и маринованным луком</span><a href="#recipes" data-open="r3">Рецепт</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🥗 Салаты <span class="card-subtitle">2 блюда</span></h2>
+          <ul class="menu-list">
+            <li class="menu-item"><span>Слоеный салат с курицей, ананасами и грецкими орехами</span><a href="#recipes" data-open="r4">Рецепт</a></li>
+            <li class="menu-item"><span>Свежий салат с креветками, авокадо и черри</span><a href="#recipes" data-open="r5">Рецепт</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🔥 Горячее и гарнир <span class="card-subtitle">3 блюда</span></h2>
+          <ul class="menu-list">
+            <li class="menu-item"><span>Запеченная курица в медово-горчичном маринаде</span><a href="#recipes" data-open="r6">Рецепт</a></li>
+            <li class="menu-item"><span>Филе горбуши (или трески) под сырно-томатной «шубкой»</span><a href="#recipes" data-open="r7">Рецепт</a></li>
+            <li class="menu-item"><span>Картофель по-деревенски в духовке</span><a href="#recipes" data-open="r8">Рецепт</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🍊 Десерт и напитки</h2>
+          <ul class="menu-list">
+            <li class="menu-item"><span>Мандарины, конфеты, мороженое</span></li>
+            <li class="menu-item"><span>Игристое вино, морс, вода</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-footer">
+        <span></span>
+        <a href="#shopping" class="primary">Дальше: Список продуктов →</a>
+      </div>
+    </section>
+
+    <!-- PAGE 2: SHOPPING LIST -->
+    <section class="page" id="page-shopping">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 class="card-title" style="margin:0;">🛒 Список покупок</h2>
+            <span class="card-subtitle" id="shop-stats">Куплено 0 из 0</span>
+          </div>
+          <div class="pill-group">
+            <button class="btn active" data-filter="all">Все</button>
+            <button class="btn" data-filter="left">Осталось</button>
+            <button class="btn" data-filter="done">Куплено</button>
+            <button class="btn btn-danger" id="reset-shop">Сбросить</button>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="shop-progress"></div></div>
+
+        <form class="add-row" id="add-item-form">
+          <input type="text" id="new-item-input" placeholder="Добавить свой продукт (например, салфетки)..." />
+          <button type="submit" class="btn active">Добавить</button>
+        </form>
+      </div>
+
+      <div id="shopping-container"></div>
+
+      <div class="step-footer">
+        <a href="#menu">← К меню</a>
+        <a href="#plan" class="primary">Дальше: План приготовления →</a>
+      </div>
+    </section>
+
+    <!-- PAGE 3: COOKING PLAN -->
+    <section class="page" id="page-plan">
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 class="card-title" style="margin:0;">⏱️ План на 30 и 31 декабря</h2>
+            <span class="card-subtitle" id="plan-stats">Выполнено 0 из 0</span>
+          </div>
+          <button class="btn btn-danger" id="reset-plan">Сбросить отметки</button>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="plan-progress"></div></div>
+      </div>
+
+      <div id="plan-container"></div>
+
+      <div class="step-footer">
+        <a href="#shopping">← К покупкам</a>
+        <a href="#recipes" class="primary">Дальше: Рецепты →</a>
+      </div>
+    </section>
+
+    <!-- PAGE 4: RECIPES -->
+    <section class="page" id="page-recipes">
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:0;">
+          <h2 class="card-title" style="margin:0;">📖 Рецепты</h2>
+          <div class="pill-group" id="recipe-filters">
+            <button class="btn active" data-rcat="all">Все (8)</button>
+            <button class="btn" data-rcat="Закуски">Закуски</button>
+            <button class="btn" data-rcat="Салаты">Салаты</button>
+            <button class="btn" data-rcat="Горячее">Горячее</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="recipes-container"></div>
+
+      <div class="step-footer">
+        <a href="#plan">← К плану</a>
+        <a href="#menu" class="primary">В начало: Меню</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ---------- Snowfall ----------
+    (function initSnow() {
+      const snow = document.getElementById("snow");
+      const count = 36;
+      for (let i = 0; i < count; i++) {
+        const f = document.createElement("div");
+        f.className = "flake";
+        const size = Math.random() * 3.5 + 1.5;
+        f.style.width = size + "px";
+        f.style.height = size + "px";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.opacity = (Math.random() * 0.55 + 0.25).toFixed(2);
+        f.style.animationDuration = (Math.random() * 10 + 9).toFixed(1) + "s";
+        f.style.animationDelay = (-Math.random() * 15).toFixed(1) + "s";
+        f.style.setProperty("--drift", (Math.random() * 50 - 25).toFixed(0) + "px");
+        snow.appendChild(f);
+      }
+    })();
+
+    // ---------- Data ----------
+    const SHOPPING_DATA = [
+      {
+        cat: "🥩 Мясо, птица, рыба",
+        items: [
+          { id: "m1", name: "Куриное филе (грудка) — 700 г", note: "для салата" },
+          { id: "m2", name: "Куриные голени или бедра — 2,5 кг", note: "на горячее" },
+          { id: "m3", name: "Филе горбуши или трески — 1,5 кг", note: "на горячее" },
+          { id: "m4", name: "Креветки королевские очищенные (с/м) — 500–600 г", note: "для салата" },
+          { id: "m5", name: "Ветчина в тонкой нарезке — 400 г", note: "для рулетиков" },
+          { id: "m6", name: "Филе слабосоленой сельди — 250–300 г", note: "для бутербродов" }
+        ]
+      },
+      {
+        cat: "🧀 Молочный отдел и яйца",
+        items: [
+          { id: "d1", name: "Яйца куриные — 1 десяток", note: "8 шт. в блюда + 2 в запас" },
+          { id: "d2", name: "Сыр твердый/полутвердый — 700 г", note: "Российский, Гауда или Тильзитер" },
+          { id: "d3", name: "Сливочное масло — 1 пачка", note: "или творожный сыр 140 г для сельди" },
+          { id: "d4", name: "Сметана 20% — 180–200 г", note: "для рыбы" },
+          { id: "d5", name: "Майонез — 1 большая упаковка (400–450 г)", note: "в рулетики, салат и на гренки" }
+        ]
+      },
+      {
+        cat: "🥦 Овощи, зелень, фрукты",
+        items: [
+          { id: "v1", name: "Картофель — 2,5–3 кг" },
+          { id: "v2", name: "Помидоры обычные — 3 крупных шт.", note: "на рыбу" },
+          { id: "v3", name: "Помидоры черри — 300 г", note: "в салат с авокадо" },
+          { id: "v4", name: "Авокадо (спелое, мягкое) — 3 шт." },
+          { id: "v5", name: "Огурец свежий — 1 крупный", note: "в салат с авокадо" },
+          { id: "v6", name: "Салатный микс — 2 пачки (по 120–150 г)" },
+          { id: "v7", name: "Лук репчатый — 2 шт.", note: "на рыбу" },
+          { id: "v8", name: "Лук красный — 1 шт.", note: "для бутербродов с сельдью" },
+          { id: "v9", name: "Чеснок — 2 головки", note: "хватит на все блюда" },
+          { id: "v10", name: "Лимон — 1 шт.", note: "в салат и к рыбе" },
+          { id: "v11", name: "Зелень: укроп (1 пучок), петрушка (1 небольшой пучок)" },
+          { id: "v12", name: "Мандарины — 1,5–2 кг", note: "на десерт" }
+        ]
+      },
+      {
+        cat: "🥫 Бакалея и консервы",
+        items: [
+          { id: "g1", name: "Ананасы консервированные кусочками — 1 большая банка (580 мл)" },
+          { id: "g2", name: "Шпроты в масле — 1 банка (160–190 г)" },
+          { id: "g3", name: "Соленые или маринованные огурцы — 1 маленькая банка", note: "нужно 2–3 огурца" },
+          { id: "g4", name: "Грецкие орехи очищенные — 80–100 г" },
+          { id: "g5", name: "Багет — 1 шт." },
+          { id: "g6", name: "Хлеб бородинский или ржаной — 1 буханка" },
+          { id: "g7", name: "Масло подсолнечное и оливковое" },
+          { id: "g8", name: "Соевый соус, дижонская горчица, жидкий мед, уксус 9%" },
+          { id: "g9", name: "Специи: соль, перец, паприка, сушеный чеснок, прованские травы / для рыбы" },
+          { id: "g10", name: "Пергамент для выпечки, шпажки или зубочистки" }
+        ]
+      },
+      {
+        cat: "🍾 Десерт и напитки",
+        items: [
+          { id: "e1", name: "Конфеты и мороженое" },
+          { id: "e2", name: "Игристое вино" },
+          { id: "e3", name: "Морс и вода" }
+        ]
+      }
+    ];
+
+    const PLAN_DATA = [
+      {
+        title: "30 декабря (вечер): подготовительный этап",
+        time: "Сварить и замариновать",
+        steps: [
+          { id: "p1", text: "Переложите креветки и рыбу из морозилки в холодильник", note: "медленная правильная разморозка к 31 декабря" },
+          { id: "p2", text: "Отварите куриную грудку для салата", note: "остудите прямо в бульоне, уберите в контейнер" },
+          { id: "p3", text: "Отварите 8 яиц сразу на два блюда", note: "3 шт. в рулетики + 5 шт. в салат" },
+          { id: "p4", text: "Замаринуйте курицу на горячее в медово-горчичном соусе", note: "накройте пленкой и уберите в холодильник на ночь" },
+          { id: "p5", text: "Подсушите грецкие орехи и слейте сироп с ананасов", note: "ананасы оставьте в сите" }
+        ]
+      },
+      {
+        title: "31 декабря • Холодные заготовки",
+        time: "11:00 – 13:00",
+        steps: [
+          { id: "p6", text: "Соберите слоеный салат с курицей и ананасами", note: "накройте пленкой и уберите пропитываться" },
+          { id: "p7", text: "Сделайте начинку и сверните рулетики из ветчины", note: "храните в контейнере под крышкой" },
+          { id: "p8", text: "Замаринуйте красный лук и подсушите ломтики багета" }
+        ]
+      },
+      {
+        title: "31 декабря • Подготовка горячего и креветок",
+        time: "15:00 – 16:30",
+        steps: [
+          { id: "p9", text: "Обжарьте креветки с чесноком, остудите и уберите в холодильник", note: "заправку смешайте в отдельной баночке" },
+          { id: "p10", text: "Нарежьте картофель дольками и залейте холодной водой", note: "чтобы не потемнел до запекания" },
+          { id: "p11", text: "Выложите рыбу на противень с луком, помидорами, сметаной и сыром", note: "уберите противень в холодильник до вечера" }
+        ]
+      },
+      {
+        title: "31 декабря • Духовка и подача",
+        time: "За 1,5 часа до стола (~20:30)",
+        steps: [
+          { id: "p12", text: "Включите духовку на 190–200 °C, поставьте курицу и картофель", note: "на два уровня с конвекцией либо картофель через 15 мин" }
+        ]
+      },
+      {
+        title: "31 декабря • Финальная сборка",
+        time: "За 40 минут до стола (~21:20)",
+        steps: [
+          { id: "p13", text: "Соберите бутерброды со шпротами и сельдью", note: "не успеют размокнуть" },
+          { id: "p14", text: "Нарежьте овощи и авокадо для салата с креветками", note: "заправкой пока не поливайте" },
+          { id: "p15", text: "Поставьте в духовку противень с рыбой (25–30 минут)" }
+        ]
+      },
+      {
+        title: "31 декабря • Подача",
+        time: "За 10 минут (~21:50)",
+        steps: [
+          { id: "p16", text: "Полейте салат с креветками заправкой, достаньте горячее и накрывайте на стол" }
+        ]
+      }
+    ];
+
+    const RECIPES_DATA = [
+      {
+        id: "r1", cat: "Закуски", title: "1. Рулетики из ветчины с сыром и чесноком (20 шт.)",
+        ing: [
+          "Ветчина тонко нарезанная — 400 г (~20 ломтиков)",
+          "Сыр твердый или полутвердый — 250 г",
+          "Вареные яйца — 3 шт.",
+          "Чеснок — 3 зубчика",
+          "Майонез — 3–4 ст. л.",
+          "Укроп — небольшой пучок, шпажки"
+        ],
+        steps: [
+          "Натрите сыр и вареные яйца на мелкой терке.",
+          "Добавьте пропущенный через пресс чеснок, мелко рубленый укроп и майонез, перемешайте.",
+          "Выложите по 1 ст. л. начинки на край каждого ломтика ветчины, сверните рулетиком и закрепите шпажкой."
+        ]
+      },
+      {
+        id: "r2", cat: "Закуски", title: "2. Бутерброды со шпротами (12 шт.)",
+        ing: [
+          "Багет — 1 шт.",
+          "Шпроты в масле — 1 банка (160–190 г)",
+          "Соленые или маринованные огурцы — 2–3 шт.",
+          "Чеснок — 2 зубчика",
+          "Майонез — 2 ст. л.",
+          "Петрушка для украшения"
+        ],
+        steps: [
+          "Нарежьте багет наискосок ломтиками по 1 см и подсушите на сухой сковороде или в духовке.",
+          "Остывшие гренки натрите чесноком и смажьте тонким слоем майонеза.",
+          "Выложите по 1–2 кружочка огурца, 1–2 рыбки и листик петрушки."
+        ]
+      },
+      {
+        id: "r3", cat: "Закуски", title: "3. Бутерброды с сельдью (12 шт.)",
+        ing: [
+          "Бородинский или ржаной хлеб — 6–8 ломтиков (пополам)",
+          "Филе слабосоленой сельди — 250 г",
+          "Сливочное масло — 80 г (или творожный сыр — 140 г)",
+          "Красный лук — 0,5 шт., укроп — пара веточек",
+          "Уксус 9% — 1 ч. л., сахар — 0,5 ч. л."
+        ],
+        steps: [
+          "Красный лук нарежьте полукольцами и замаринуйте на 15 минут в уксусе, сахаре и 2 ст. л. воды, затем отожмите.",
+          "Хлеб смажьте мягким маслом (или творожным сыром с укропом).",
+          "Сверху положите филе сельди, немного лука и веточку укропа."
+        ]
+      },
+      {
+        id: "r4", cat: "Салаты", title: "4. Слоеный салат с курицей, ананасами и орехами",
+        ing: [
+          "Куриное филе (грудка) — 700 г",
+          "Ананасы консервированные кусочками — 1 большая банка (580 мл)",
+          "Сыр твердый — 250 г",
+          "Вареные яйца — 5 шт.",
+          "Грецкие орехи — 80 г",
+          "Майонез — 200 г, соль и перец по вкусу"
+        ],
+        steps: [
+          "Отварите куриное филе в подсоленной воде (20–25 мин после закипания), остудите в бульоне и нарежьте кубиками.",
+          "Слейте сироп с ананасов и хорошо обсушите бумажным полотенцем. Яйца натрите на крупной терке, сыр — на средней, орехи порубите и подсушите.",
+          "Выложите слоями с тонкой сеточкой майонеза: курица (посолить, поперчить) → ананасы → яйца → сыр. Посыпьте орехами и уберите в холодильник на 2–3 часа."
+        ]
+      },
+      {
+        id: "r5", cat: "Салаты", title: "5. Свежий салат с авокадо и креветками",
+        ing: [
+          "Салатный микс — 2 упаковки (по 120–150 г)",
+          "Спелое авокадо — 3 шт.",
+          "Помидоры черри — 300 г, свежий огурец — 1 крупный",
+          "Очищенные королевские креветки — 500 г, чеснок — 1 зубчик",
+          "Заправка: оливковое масло 5 ст. л., сок ½ лимона, дижонская горчица 1 ч. л., жидкий мед 1 ч. л., соль, перец"
+        ],
+        steps: [
+          "Обжарьте обсушенные креветки на сильном огне с раздавленным чесноком по 1,5 мин с каждой стороны, посолите и остудите.",
+          "Нарежьте овощи и авокадо крупными дольками, авокадо сразу сбрызните лимонным соком.",
+          "Смешайте заправку. Выложите микс, овощи, авокадо и креветки. Полейте заправкой перед самой подачей."
+        ]
+      },
+      {
+        id: "r6", cat: "Горячее", title: "6. Запеченная курица в медово-горчичном маринаде",
+        ing: [
+          "Куриные голени или бедра — 2,5 кг",
+          "Соевый соус — 4 ст. л.",
+          "Мед — 2 ст. л., горчица — 2 ст. л.",
+          "Чеснок — 4 зубчика, паприка — 1,5 ч. л.",
+          "Растительное масло — 2 ст. л., немного соли, черный перец"
+        ],
+        steps: [
+          "Смешайте маринад, обмажьте курицу и оставьте минимум на 2 часа (лучше на ночь в холодильнике).",
+          "Запекайте в разогретой до 190 °C духовке 40–45 минут, пару раз поливая выделившимся соком."
+        ]
+      },
+      {
+        id: "r7", cat: "Горячее", title: "7. Горбуша (или треска) под сырно-томатной «шубкой»",
+        ing: [
+          "Филе горбуши или трески — 1,5 кг",
+          "Помидоры — 3 крупных, репчатый лук — 2 шт.",
+          "Сыр твердый — 200 г",
+          "Сметана 20% (или майонез) — 4 ст. л.",
+          "Соль, перец, приправа для рыбы, растительное масло"
+        ],
+        steps: [
+          "Филе нарежьте порционными кусками, посолите, поперчите, сбрызните лимоном и выложите на смазанный противень.",
+          "Сверху разложите полукольца лука, кружочки помидоров, смажьте сметаной и посыпьте сыром.",
+          "Запекайте при 180 °C 25–30 минут."
+        ]
+      },
+      {
+        id: "r8", cat: "Горячее", title: "8. Картофель по-деревенски в духовке",
+        ing: [
+          "Картофель — 2,5 кг",
+          "Растительное масло — 5 ст. л.",
+          "Сладкая паприка — 2 ч. л.",
+          "Сушеный чеснок — 1,5 ч. л.",
+          "Розмарин или прованские травы — 1 ч. л., соль — 1,5–2 ч. л."
+        ],
+        steps: [
+          "Вымойте картофель, нарежьте дольками (6–8 частей) и тщательно обсушите бумажным полотенцем.",
+          "Перемешайте в миске с маслом, солью и специями.",
+          "Выложите в один слой на пергамент и запекайте при 200 °C 35–40 минут до золотистости."
+        ]
+      }
+    ];
+
+    // ---------- LocalStorage State ----------
+    const LS_SHOP = "ny2027_shop_checked";
+    const LS_CUSTOM = "ny2027_shop_custom";
+    const LS_PLAN = "ny2027_plan_checked";
+
+    const load = (k, fallback) => {
+      try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
+    };
+    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let shopChecked = load(LS_SHOP, {});
+    let customItems = load(LS_CUSTOM, []);
+    let planChecked = load(LS_PLAN, {});
+    let shopFilter = "all";
+
+    // ---------- Render Shopping ----------
+    function renderShopping() {
+      const container = document.getElementById("shopping-container");
+      container.innerHTML = "";
+
+      const allGroups = [...SHOPPING_DATA];
+      if (customItems.length) {
+        allGroups.push({ cat: "➕ Свои добавления", items: customItems });
+      }
+
+      let total = 0, done = 0;
+
+      allGroups.forEach(group => {
+        const visibleItems = group.items.filter(item => {
+          const isDone = !!shopChecked[item.id];
+          total++;
+          if (isDone) done++;
+          if (shopFilter === "left") return !isDone;
+          if (shopFilter === "done") return isDone;
+          return true;
+        });
+
+        if (!visibleItems.length) return;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<h3 class="card-title">${group.cat}</h3>`;
+
+        const list = document.createElement("div");
+        list.className = "check-list";
+
+        visibleItems.forEach(item => {
+          const isDone = !!shopChecked[item.id];
+          const label = document.createElement("label");
+          label.className = "check-item" + (isDone ? " done" : "");
+          label.innerHTML = `
+            <input type="checkbox" ${isDone ? "checked" : ""} />
+            <span class="check-text">${item.name}${item.note ? `<span class="check-meta">${item.note}</span>` : ""}</span>
+          `;
+          label.querySelector("input").addEventListener("change", (e) => {
+            shopChecked[item.id] = e.target.checked;
+            save(LS_SHOP, shopChecked);
+            renderShopping();
+          });
+          list.appendChild(label);
+        });
+
+        card.appendChild(list);
+        container.appendChild(card);
+      });
+
+      document.getElementById("shop-stats").textContent = `Куплено ${done} из ${total}`;
+      document.getElementById("shop-progress").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+    }
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        shopFilter = btn.dataset.filter;
+        renderShopping();
+      });
+    });
+
+    document.getElementById("reset-shop").addEventListener("click", () => {
+      shopChecked = {};
+      save(LS_SHOP, shopChecked);
+      renderShopping();
+    });
+
+    document.getElementById("add-item-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("new-item-input");
+      const val = input.value.trim();
+      if (!val) return;
+      customItems.push({ id: "c_" + Date.now(), name: val });
+      save(LS_CUSTOM, customItems);
+      input.value = "";
+      renderShopping();
+    });
+
+    // ---------- Render Plan ----------
+    function renderPlan() {
+      const container = document.getElementById("plan-container");
+      container.innerHTML = "";
+      let total = 0, done = 0;
+
+      PLAN_DATA.forEach(block => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="time-chip">${block.time}</span>
+          <h3 class="card-title" style="margin-bottom:12px;">${block.title}</h3>
+        `;
+
+        const list = document.createElement("div");
+        list.className = "check-list";
+
+        block.steps.forEach(step => {
+          total++;
+          const isDone = !!planChecked[step.id];
+          if (isDone) done++;
+          const label = document.createElement("label");
+          label.className = "check-item" + (isDone ? " done" : "");
+          label.innerHTML = `
+            <input type="checkbox" ${isDone ? "checked" : ""} />
+            <span class="check-text">${step.text}${step.note ? `<span class="check-meta">${step.note}</span>` : ""}</span>
+          `;
+          label.querySelector("input").addEventListener("change", (e) => {
+            planChecked[step.id] = e.target.checked;
+            save(LS_PLAN, planChecked);
+            renderPlan();
+          });
+          list.appendChild(label);
+        });
+
+        card.appendChild(list);
+        container.appendChild(card);
+      });
+
+      document.getElementById("plan-stats").textContent = `Выполнено ${done} из ${total}`;
+      document.getElementById("plan-progress").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+    }
+
+    document.getElementById("reset-plan").addEventListener("click", () => {
+      planChecked = {};
+      save(LS_PLAN, planChecked);
+      renderPlan();
+    });
+
+    // ---------- Render Recipes ----------
+    let recipeFilter = "all";
+    function renderRecipes(openId = null) {
+      const container = document.getElementById("recipes-container");
+      container.innerHTML = "";
+      RECIPES_DATA.filter(r => recipeFilter === "all" || r.cat === recipeFilter).forEach((r, idx) => {
+        const card = document.createElement("div");
+        card.className = "card recipe-card";
+        const isOpen = openId ? r.id === openId : idx === 0;
+        card.innerHTML = `
+          <details ${isOpen ? "open" : ""} id="detail-${r.id}">
+            <summary>
+              <span>${r.title}</span>
+              <span class="recipe-tag">${r.cat}</span>
+            </summary>
+            <div class="recipe-body">
+              <div>
+                <h4>Ингредиенты</h4>
+                <ul>${r.ing.map(i => `<li>${i}</li>`).join("")}</ul>
+              </div>
+              <div>
+                <h4>Приготовление</h4>
+                <ol>${r.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+              </div>
+            </div>
+          </details>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#recipe-filters .btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#recipe-filters .btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        recipeFilter = btn.dataset.rcat;
+        renderRecipes();
+      });
+    });
+
+    // ---------- Router (Hash-based pages) ----------
+    function showPage() {
+      const hash = (location.hash || "#menu").replace("#", "");
+      const valid = ["menu", "shopping", "plan", "recipes"];
+      const active = valid.includes(hash) ? hash : "menu";
+
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page-" + active).classList.add("active");
+
+      document.querySelectorAll(".nav a").forEach(a => {
+        a.classList.toggle("active", a.dataset.page === active);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-open]").forEach(link => {
+      link.addEventListener("click", () => {
+        recipeFilter = "all";
+        document.querySelectorAll("#recipe-filters .btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.rcat === "all");
+        });
+        renderRecipes(link.dataset.open);
+        setTimeout(() => {
+          const el = document.getElementById("detail-" + link.dataset.open);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      });
+    });
+
+    window.addEventListener("hashchange", showPage);
+
+    // Init
+    renderShopping();
+    renderPlan();
+    renderRecipes();
+    showPage();
+  </script>
+</body>
+</html>
