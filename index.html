@@ -54,7 +54,6 @@
       overflow-x: hidden;
     }
 
-    /* Full-bleed fixed background layer (prevents white edges on iOS Safari) */
     body::before {
       content: "";
       position: fixed;
@@ -68,7 +67,6 @@
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
     }
 
-    /* Snowflakes */
     .snow {
       position: fixed;
       inset: 0;
@@ -85,12 +83,9 @@
       animation: fall linear infinite;
     }
     @keyframes fall {
-      to {
-        transform: translateY(108vh) translateX(var(--drift, 20px));
-      }
+      to { transform: translateY(108vh) translateX(var(--drift, 20px)); }
     }
 
-    /* App Shell */
     .app {
       position: relative;
       z-index: 1;
@@ -103,7 +98,6 @@
         max(14px, env(safe-area-inset-left));
     }
 
-    /* Header */
     .hero {
       text-align: center;
       padding: 24px 18px 20px;
@@ -142,8 +136,17 @@
       font-size: 16px;
       font-weight: 600;
     }
+    .sync-status {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      opacity: 0.9;
+    }
+    .sync-status.offline { color: var(--gold); }
 
-    /* Step Navigation (3 tabs) */
+    /* Nav */
     .nav-wrap {
       position: sticky;
       top: 10px;
@@ -156,7 +159,7 @@
       gap: 6px;
       padding: 6px;
       border-radius: var(--pill);
-      background: rgba(10, 24, 34, 0.76);
+      background: rgba(10, 24, 34, 0.78);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
@@ -197,20 +200,13 @@
       color: #0b1620;
     }
 
-    /* Pages */
-    .page {
-      display: none;
-      animation: fadeSlide 0.25s ease;
-    }
-    .page.active {
-      display: block;
-    }
+    .page { display: none; animation: fadeSlide 0.25s ease; }
+    .page.active { display: block; }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Glass Cards */
     .card {
       background: var(--glass);
       border: 1px solid var(--glass-border);
@@ -237,7 +233,62 @@
       font-weight: 600;
     }
 
-    /* Menu Page & Inline Recipe Accordion */
+    /* Buttons & Inputs */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: var(--pill);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn.active {
+      background: linear-gradient(135deg, #f8e2aa, #e8be66);
+      color: #0b1620;
+      border-color: transparent;
+    }
+    .btn-danger {
+      color: var(--ruby);
+      border-color: rgba(251, 113, 133, 0.4);
+      background: rgba(251, 113, 133, 0.12);
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 16px;
+      padding: 11px 14px;
+      outline: none;
+    }
+    input[type="text"]::placeholder, textarea::placeholder { color: var(--muted); }
+    select option { background: #0b2229; color: #fff; }
+    textarea { resize: vertical; min-height: 82px; line-height: 1.45; }
+
+    .add-row { display: flex; gap: 8px; margin-top: 12px; }
+    .add-row input { border-radius: var(--pill); padding: 12px 16px; }
+
+    /* Menu Page */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -267,10 +318,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 14px 16px;
+      padding: 14px 14px 14px 16px;
       font-size: 16.5px;
       font-weight: 700;
       line-height: 1.35;
+    }
+    .menu-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
     .recipe-toggle {
       appearance: none;
@@ -283,16 +340,28 @@
       border-radius: var(--pill);
       background: var(--gold-soft);
       white-space: nowrap;
-      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.2s ease;
-    }
-    .recipe-toggle:hover {
-      background: rgba(244, 208, 129, 0.3);
     }
     .menu-item.open .recipe-toggle {
       background: var(--gold);
       color: #0b1620;
+    }
+    .del-btn {
+      appearance: none;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      background: rgba(251, 113, 133, 0.12);
+      color: var(--ruby);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
     }
     .inline-recipe {
       display: none;
@@ -303,9 +372,7 @@
       line-height: 1.5;
       animation: fadeSlide 0.2s ease;
     }
-    .menu-item.open .inline-recipe {
-      display: block;
-    }
+    .menu-item.open .inline-recipe { display: block; }
     .inline-recipe h4 {
       margin: 12px 0 6px;
       color: var(--gold);
@@ -314,14 +381,8 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    .inline-recipe ul, .inline-recipe ol {
-      margin: 0;
-      padding-left: 19px;
-      color: var(--text);
-    }
-    .inline-recipe li {
-      margin-bottom: 5px;
-    }
+    .inline-recipe ul, .inline-recipe ol { margin: 0; padding-left: 19px; color: var(--text); }
+    .inline-recipe li { margin-bottom: 5px; }
     .inline-recipe li.ing-group {
       list-style: none;
       margin-left: -19px;
@@ -330,19 +391,48 @@
       color: var(--gold);
       font-weight: 800;
     }
-    .inline-recipe li.ing-group:first-child {
-      margin-top: 0;
-    }
+    .inline-recipe li.ing-group:first-child { margin-top: 0; }
 
-    /* Progress Bar & Controls */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+    /* AI Add Dish Form */
+    .add-dish-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      animation: fadeSlide 0.2s ease;
     }
+    .add-dish-panel.open { display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 10px 0 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .ai-hint {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .preview-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(244, 208, 129, 0.35);
+    }
+    .preview-box.open { display: block; }
+
+    /* Progress & Checklists */
     .progress-wrap {
       width: 100%;
       height: 10px;
@@ -358,64 +448,7 @@
       background: linear-gradient(90deg, #4ade80, #f4d081);
       transition: width 0.25s ease;
     }
-    .pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .btn {
-      appearance: none;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 700;
-      padding: 9px 15px;
-      border-radius: var(--pill);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-    }
-    .btn.active {
-      background: var(--gold);
-      color: #0b1620;
-      border-color: var(--gold);
-    }
-    .btn-danger {
-      color: var(--ruby);
-      border-color: rgba(251, 113, 133, 0.4);
-      background: rgba(251, 113, 133, 0.12);
-    }
-
-    /* Custom Add Input */
-    .add-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .add-row input {
-      flex: 1;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text);
-      border-radius: var(--pill);
-      padding: 12px 16px;
-      font-size: 15px;
-      font-weight: 600;
-      outline: none;
-    }
-    .add-row input::placeholder {
-      color: var(--muted);
-    }
-
-    /* Checkable Rows */
-    .check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .check-list { display: flex; flex-direction: column; gap: 9px; }
     .check-item {
       display: flex;
       align-items: flex-start;
@@ -428,9 +461,7 @@
       transition: all 0.2s ease;
       user-select: none;
     }
-    .check-item:hover {
-      background: rgba(255, 255, 255, 0.1);
-    }
+    .check-item:hover { background: rgba(255, 255, 255, 0.1); }
     .check-item input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
@@ -443,7 +474,6 @@
       margin: 1px 0 0;
       position: relative;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
     .check-item input[type="checkbox"]:checked {
       background: var(--emerald);
@@ -460,25 +490,10 @@
       font-size: 14px;
       font-weight: 900;
     }
-    .check-item.done {
-      opacity: 0.56;
-    }
-    .check-item.done .check-text {
-      text-decoration: line-through;
-    }
-    .check-text {
-      font-size: 16.5px;
-      font-weight: 700;
-      line-height: 1.4;
-      flex: 1;
-    }
-    .check-meta {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 3px;
-    }
+    .check-item.done { opacity: 0.56; }
+    .check-item.done .check-text { text-decoration: line-through; }
+    .check-text { font-size: 16.5px; font-weight: 700; line-height: 1.4; flex: 1; }
+    .check-meta { display: block; font-size: 14px; font-weight: 600; color: var(--muted); margin-top: 3px; }
     .time-chip {
       display: inline-block;
       padding: 4px 12px;
@@ -490,7 +505,6 @@
       margin-bottom: 10px;
     }
 
-    /* Step Footer Navigation */
     .step-footer {
       display: flex;
       justify-content: space-between;
@@ -508,7 +522,6 @@
       color: var(--text);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      transition: all 0.2s ease;
     }
     .step-footer a.primary {
       background: linear-gradient(135deg, #f8e2aa, #e8be66);
@@ -517,14 +530,9 @@
     }
 
     @media (max-width: 680px) {
-      .nav a span.label {
-        font-size: 13.5px;
-      }
-      .nav a {
-        flex-direction: column;
-        gap: 3px;
-        padding: 9px 4px;
-      }
+      .form-grid { grid-template-columns: 1fr; }
+      .nav a span.label { font-size: 13.5px; }
+      .nav a { flex-direction: column; gap: 3px; padding: 9px 4px; }
     }
   </style>
 </head>
@@ -536,6 +544,7 @@
       <div class="badge">✨ Новый год 2027 • 10 гостей</div>
       <h1>Праздничный стол</h1>
       <p>Меню • Покупки • План</p>
+      <span class="sync-status offline" id="sync-status">Подключение…</span>
     </header>
 
     <div class="nav-wrap">
@@ -546,8 +555,60 @@
       </nav>
     </div>
 
-    <!-- PAGE 1: MENU (with inline expandable recipes) -->
+    <!-- PAGE 1: MENU -->
     <section class="page" id="page-menu">
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:0;">
+          <div>
+            <h2 class="card-title" style="margin:0;">🍽️ Управление меню</h2>
+            <span class="card-subtitle">Добавляйте и удаляйте блюда — продукты и план обновятся сами</span>
+          </div>
+          <div class="pill-group">
+            <button class="btn active" id="toggle-add-btn">+ Добавить блюдо</button>
+          </div>
+        </div>
+
+        <div class="add-dish-panel" id="add-dish-panel">
+          <div class="form-grid">
+            <input type="text" id="dish-name-input" placeholder="Например: Салат Цезарь или Жульен" />
+            <select id="dish-cat-input">
+              <option value="🥂 Закуски">🥂 Закуски</option>
+              <option value="🥗 Салаты" selected>🥗 Салаты</option>
+              <option value="🔥 Горячее">🔥 Горячее</option>
+              <option value="🍊 Десерт и напитки">🍊 Десерт и напитки</option>
+            </select>
+          </div>
+          <div class="pill-group">
+            <button class="btn active" id="ai-gen-btn">✨ Подобрать рецепт (ИИ)</button>
+            <button class="btn" id="manual-btn">Заполнить вручную</button>
+          </div>
+          <p class="ai-hint" id="ai-status"></p>
+
+          <div class="preview-box" id="preview-box">
+            <span class="field-label">Ингредиенты (по одному в строке)</span>
+            <textarea id="prev-ing" placeholder="Сыр — 200 г"></textarea>
+
+            <span class="field-label">Шаги приготовления (по одному в строке)</span>
+            <textarea id="prev-steps" placeholder="Натрите сыр..."></textarea>
+
+            <span class="field-label">Этап плана (для автоматического добавления)</span>
+            <select id="prev-stage">
+              <option value="30_eve">30 декабря • Вечер (заготовки)</option>
+              <option value="31_cold" selected>31 декабря • 11:00–13:00 (холодное)</option>
+              <option value="31_prep">31 декабря • 15:00–16:30 (подготовка)</option>
+              <option value="31_oven">31 декабря • ~20:30 (духовка)</option>
+              <option value="31_final">31 декабря • ~21:20 (сборка)</option>
+              <option value="31_serve">31 декабря • ~21:50 (подача)</option>
+            </select>
+
+            <div class="pill-group" style="margin-top:12px;">
+              <button class="btn active" id="save-dish-btn">💾 Сохранить в меню</button>
+              <button class="btn" id="cancel-dish-btn">Отмена</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="menu-grid" id="menu-container"></div>
 
       <div class="step-footer">
@@ -574,7 +635,7 @@
         <div class="progress-wrap"><div class="progress-bar" id="shop-progress"></div></div>
 
         <form class="add-row" id="add-item-form">
-          <input type="text" id="new-item-input" placeholder="Добавить продукт..." />
+          <input type="text" id="new-item-input" placeholder="Добавить свой продукт..." />
           <button type="submit" class="btn active">+</button>
         </form>
       </div>
@@ -610,7 +671,11 @@
   </div>
 
   <script>
-    // ---------- Snowfall ----------
+    // ======= НАСТРОЙКА: ВСТАВЬТЕ URL ВАШЕГО CLOUDFLARE WORKER =======
+    // Например: const API_URL = "https://ny2027-menu-api.ВАШ_СУБДОМЕН.workers.dev";
+    const API_URL = "https://noisy-flower-adba.itsalexoncc.workers.dev";
+
+    // Snowfall
     (function initSnow() {
       const snow = document.getElementById("snow");
       for (let i = 0; i < 32; i++) {
@@ -628,364 +693,205 @@
       }
     })();
 
-    // ---------- Data ----------
-    const MENU_DATA = [
-      {
-        title: "🥂 Закуски",
-        count: "2",
-        items: [
-          {
-            id: "r1",
-            name: "Рулетики из ветчины",
-            ing: [
-              "Ветчина (нарезка) — 400 г (~20 шт.)",
-              "Сыр — 250 г",
-              "Вареные яйца — 3 шт.",
-              "Чеснок — 3 зубчика",
-              "Майонез — 3–4 ст. л.",
-              "Укроп, шпажки"
-            ],
-            steps: [
-              "Натрите сыр и яйца на мелкой терке.",
-              "Смешайте с чесноком, укропом и майонезом.",
-              "Выложите по 1 ст. л. на ветчину, сверните и закрепите шпажкой."
-            ]
-          },
-          {
-            id: "r2",
-            name: "Бутерброды со шпротами / с сельдью",
-            ing: [
-              "Со шпротами:",
-              "Багет — 1 шт.",
-              "Шпроты — 1 банка",
-              "Майонез — 2 ст. л.",
-              "Чеснок — 2 зуб.",
-              "Молотый перец — по вкусу",
-              "Огурец (свеж./сол.) или помидор",
-              "Лист салата (по желанию)",
-              "С сельдью:",
-              "Бородинский хлеб — 6–8 ломт.",
-              "Сельдь — 250 г",
-              "Свёкла варёная — 1 шт.",
-              "Яйцо варёное — 1 шт.",
-              "Картошка варёная — 1 шт.",
-              "Майонез — по вкусу",
-              "Чеснок, соль, специи — по вкусу",
-              "Солёный огурец (по желанию)",
-              "Зелень (лук / петрушка)"
-            ],
-            steps: [
-              "Со шпротами: смешайте майонез, тёртый чеснок и перец. Намажьте на подсушенный багет, сверху салат (по желанию), огурец или помидор и шпротину.",
-              "С сельдью: сделайте намазку из свёклы, яйца, картошки, майонеза и специй. Выложите на хлеб (можно не сушить), сверху огурчик (по желанию), сельдь и зелень."
-            ]
-          }
-        ]
-      },
-      {
-        title: "🥗 Салаты",
-        count: "2",
-        items: [
-          {
-            id: "r4",
-            name: "Салат с курицей и ананасами",
-            ing: [
-              "Куриное филе — 700 г",
-              "Ананасы (кусочки) — 580 мл",
-              "Сыр — 250 г, яйца — 5 шт.",
-              "Грецкие орехи — 80 г",
-              "Майонез — 200 г, соль, перец"
-            ],
-            steps: [
-              "Отварите грудку (20–25 мин), остудите в бульоне, нарежьте кубиками.",
-              "Ананасы обсушите, яйца и сыр натрите, орехи подсушите.",
-              "Слои с сеточкой майонеза: курица → ананасы → яйца → сыр. Сверху орехи. В холодильник на 2–3 ч."
-            ]
-          },
-          {
-            id: "r5",
-            name: "Салат с креветками и авокадо",
-            ing: [
-              "Салатный микс — 2 пачки",
-              "Авокадо — 3 шт., черри — 300 г",
-              "Огурец — 1 крупный",
-              "Креветки — 500 г, чеснок — 1 зубчик",
-              "Заправка: оливковое масло 5 ст. л., ½ лимона, горчица 1 ч. л., мед 1 ч. л."
-            ],
-            steps: [
-              "Обжарьте креветки с чесноком по 1,5 мин с каждой стороны.",
-              "Нарежьте овощи и авокадо (сбрызните лимоном).",
-              "Смешайте заправку и полейте салат перед подачей."
-            ]
-          }
-        ]
-      },
-      {
-        title: "🔥 Горячее",
-        count: "2",
-        items: [
-          {
-            id: "r6",
-            name: "Курица в медовом маринаде",
-            ing: [
-              "Голени / бедра — 2,5 кг",
-              "Соевый соус — 4 ст. л.",
-              "Мед — 2 ст. л., горчица — 2 ст. л.",
-              "Чеснок — 4 зубчика, паприка — 1,5 ч. л.",
-              "Масло — 2 ст. л., соль, перец"
-            ],
-            steps: [
-              "Смешайте маринад, обмажьте курицу (минимум 2 ч или ночь).",
-              "Запекайте при 190 °C 40–45 мин, поливая соком."
-            ]
-          },
-          {
-            id: "r8",
-            name: "Картофель по-деревенски с соусом",
-            ing: [
-              "Картофель — 2,5 кг",
-              "Растительное масло — 5 ст. л.",
-              "Паприка — 2 ч. л., суш. чеснок — 1,5 ч. л.",
-              "Травы — 1 ч. л., соль — 1,5–2 ч. л.",
-              "Соус: сметана 20% — 200 г, чеснок — 2 зуб., укроп, соль, перец"
-            ],
-            steps: [
-              "Нарежьте картофель дольками и хорошо обсушите полотенцем.",
-              "Перемешайте с маслом и специями.",
-              "Выложите в 1 слой на пергамент, запекайте при 200 °C 35–40 мин.",
-              "Для соуса: смешайте сметану с тертым чесноком, рубленым укропом, солью и перцем."
-            ]
-          }
-        ]
-      },
-      {
-        title: "🍊 Десерт и напитки",
-        count: "",
-        items: [
-          { name: "Мандарины, конфеты, мороженое" },
-          { name: "Игристое, морс, вода" }
-        ]
-      }
+    const CATEGORY_ORDER = ["🥂 Закуски", "🥗 Салаты", "🔥 Горячее", "🍊 Десерт и напитки"];
+    const SHOP_CAT_ORDER = [
+      "🥩 Мясо и рыба",
+      "🧀 Молочное и яйца",
+      "🥦 Овощи и фрукты",
+      "🥫 Бакалея и прочее",
+      "🍾 Десерт и напитки",
+      "➕ Свои",
     ];
-
-    const SHOPPING_DATA = [
-      {
-        cat: "🥩 Мясо и рыба",
-        items: [
-          { id: "m1", name: "Куриная грудка — 700 г", note: "салат" },
-          { id: "m2", name: "Голени / бедра курицы — 2,5 кг", note: "горячее" },
-          { id: "m4", name: "Креветки очищенные — 500–600 г", note: "салат" },
-          { id: "m5", name: "Ветчина (нарезка) — 400 г", note: "рулетики" },
-          { id: "m6", name: "Шпроты (1 б.) / сельдь (250–300 г)", note: "на выбор для бутербродов" }
-        ]
-      },
-      {
-        cat: "🧀 Молочное и яйца",
-        items: [
-          { id: "d1", name: "Яйца — 10 шт.", note: "8 в блюда + 1 если сельдь (1 запас)" },
-          { id: "d2", name: "Сыр твердый — 500 г", note: "250 г в рулетики + 250 г в салат" },
-          { id: "d4", name: "Сметана 20% — 200 г", note: "соус к картофелю" },
-          { id: "d5", name: "Майонез — 400–450 г", note: "большая пачка" }
-        ]
-      },
-      {
-        cat: "🥦 Овощи и фрукты",
-        items: [
-          { id: "v1", name: "Картофель — 2,5–3 кг" },
-          { id: "v3", name: "Черри — 300 г", note: "салат" },
-          { id: "v4", name: "Авокадо — 3 шт.", note: "спелые" },
-          { id: "v5", name: "Огурец свежий — 1–2 шт.", note: "салат + бутерброды со шпротами по желанию" },
-          { id: "v6", name: "Салатный микс — 2 пачки", note: "по 120–150 г" },
-          { id: "v8", name: "Свекла — 1 шт.", note: "если выберете сельдь (для намазки)" },
-          { id: "v8b", name: "Помидор свежий — 1 шт.", note: "если шпроты с помидоркой" },
-          { id: "v9", name: "Чеснок — 2 головки" },
-          { id: "v10", name: "Лимон — 1 шт.", note: "в салат с авокадо" },
-          { id: "v11", name: "Укроп и петрушка — по 1 пучку" },
-          { id: "v12", name: "Мандарины — 1,5–2 кг" }
-        ]
-      },
-      {
-        cat: "🥫 Бакалея и прочее",
-        items: [
-          { id: "g1", name: "Ананасы (кусочки) — 580 мл" },
-          { id: "g3", name: "Соленые огурцы — 1 мал. банка", note: "для бутербродов по желанию" },
-          { id: "g4", name: "Грецкие орехи — 80–100 г" },
-          { id: "g5", name: "Багет / бородинский хлеб", note: "на выбор для бутербродов" },
-          { id: "g7", name: "Масло: подсолнечное и оливковое" },
-          { id: "g8", name: "Соевый соус, горчица, мед, уксус 9%" },
-          { id: "g9", name: "Специи: соль, перец, паприка, чеснок, травы" },
-          { id: "g10", name: "Пергамент и шпажки" }
-        ]
-      },
-      {
-        cat: "🍾 Десерт и напитки",
-        items: [
-          { id: "e1", name: "Конфеты и мороженое" },
-          { id: "e2", name: "Игристое вино" },
-          { id: "e3", name: "Морс и вода" }
-        ]
-      }
-    ];
-
-    const PLAN_DATA = [
-      {
-        title: "30 декабря • Вечер",
-        time: "Заготовки",
-        steps: [
-          { id: "p1", text: "Переложить креветки в холодильник", note: "медленная разморозка" },
-          { id: "p2", text: "Отварить грудку для салата", note: "остудить в бульоне" },
-          { id: "p3", text: "Сварить 8–9 яиц", note: "3 в рулетики, 5 в салат (+1 если сельдь)" },
-          { id: "p4", text: "Замариновать курицу на ночь", note: "медово-горчичный соус" },
-          { id: "p5", text: "Подсушить орехи, слить ананасы", note: "оставить ананасы в сите" }
-        ]
-      },
-      {
-        title: "31 декабря • Холодное",
-        time: "11:00 – 13:00",
-        steps: [
-          { id: "p6", text: "Собрать салат с курицей и ананасами", note: "убрать пропитываться" },
-          { id: "p7", text: "Свернуть рулетики из ветчины", note: "в контейнер под крышку" },
-          { id: "p8", text: "Подготовить основу для бутербродов", note: "подсушить багет / сделать намазку из свеклы, яйца и картошки" }
-        ]
-      },
-      {
-        title: "31 декабря • Креветки и картофель",
-        time: "15:00 – 16:30",
-        steps: [
-          { id: "p9", text: "Обжарить креветки с чесноком", note: "сделать заправку в баночку" },
-          { id: "p10", text: "Нарезать картофель в холодную воду" }
-        ]
-      },
-      {
-        title: "31 декабря • Духовка",
-        time: "~20:30 (за 1,5 ч)",
-        steps: [
-          { id: "p12", text: "Поставить курицу и картофель (190–200 °C)" }
-        ]
-      },
-      {
-        title: "31 декабря • Сборка",
-        time: "~21:20 (за 40 мин)",
-        steps: [
-          { id: "p13", text: "Собрать бутерброды (шпроты / сельдь)" },
-          { id: "p14", text: "Нарезать овощи и авокадо для салата", note: "без заправки" },
-          { id: "p15", text: "Смешать сметанно-чесночный соус", note: "к картофелю" }
-        ]
-      },
-      {
-        title: "31 декабря • Подача",
-        time: "~21:50 (за 10 мин)",
-        steps: [
-          { id: "p16", text: "Полить салат заправкой, достать горячее" }
-        ]
-      }
-    ];
-
-    // ---------- LocalStorage State ----------
-    const LS_SHOP = "ny2027_shop_checked";
-    const LS_CUSTOM = "ny2027_shop_custom";
-    const LS_PLAN = "ny2027_plan_checked";
-
-    const load = (k, fallback) => {
-      try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
+    const STAGE_META = {
+      "30_eve":   { time: "Заготовки",         title: "30 декабря • Вечер" },
+      "31_cold":  { time: "11:00 – 13:00",     title: "31 декабря • Холодное" },
+      "31_prep":  { time: "15:00 – 16:30",     title: "31 декабря • Подготовка" },
+      "31_oven":  { time: "~20:30 (за 1,5 ч)", title: "31 декабря • Духовка" },
+      "31_final": { time: "~21:20 (за 40 мин)",title: "31 декабря • Сборка" },
+      "31_serve": { time: "~21:50 (за 10 мин)",title: "31 декабря • Подача" },
     };
-    const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
-    let shopChecked = load(LS_SHOP, {});
-    let customItems = load(LS_CUSTOM, []);
-    let planChecked = load(LS_PLAN, {});
+    const LS_STATE = "ny2027_local_state_v8";
+
+    let state = {
+      dishes: [],
+      shopping: [],
+      plan: [],
+      checks: {},
+      customItems: [],
+    };
     let shopFilter = "all";
+    let pendingDraft = null;
+    let openDishIds = new Set();
 
-    // ---------- Render Menu with Inline Toggleable Recipes ----------
+    const syncEl = document.getElementById("sync-status");
+    const isRemote = () => Boolean(API_URL && API_URL.startsWith("http"));
+
+    function setSyncStatus(text, isOnline) {
+      syncEl.textContent = text;
+      syncEl.classList.toggle("offline", !isOnline);
+    }
+
+    function saveLocal() {
+      localStorage.setItem(LS_STATE, JSON.stringify(state));
+    }
+
+    function loadLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LS_STATE));
+        if (saved && Array.isArray(saved.dishes) && saved.dishes.length) {
+          state = saved;
+          return true;
+        }
+      } catch {}
+      return false;
+    }
+
+    // API helper
+    async function api(path, options = {}) {
+      const res = await fetch(API_URL.replace(/\/$/, "") + path, {
+        ...options,
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Ошибка сервера");
+      return data;
+    }
+
+    function applyServerState(data) {
+      state = {
+        dishes: data.dishes || [],
+        shopping: data.shopping || [],
+        plan: data.plan || [],
+        checks: data.checks || {},
+        customItems: data.customItems || [],
+      };
+      saveLocal();
+      renderAll();
+    }
+
+    // Render Menu
     function renderMenu() {
       const container = document.getElementById("menu-container");
       container.innerHTML = "";
 
-      MENU_DATA.forEach(group => {
+      const grouped = new Map();
+      for (const cat of CATEGORY_ORDER) grouped.set(cat, []);
+      for (const d of state.dishes) {
+        if (!grouped.has(d.category)) grouped.set(d.category, []);
+        grouped.get(d.category).push(d);
+      }
+
+      for (const [cat, items] of grouped.entries()) {
+        if (!items.length) continue;
         const card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `<h2 class="card-title">${group.title}${group.count ? ` <span class="card-subtitle">${group.count}</span>` : ""}</h2>`;
+        card.innerHTML = `<h2 class="card-title">${cat} <span class="card-subtitle">${items.length}</span></h2>`;
 
         const ul = document.createElement("ul");
         ul.className = "menu-list";
 
-        group.items.forEach(item => {
+        for (const item of items) {
           const li = document.createElement("li");
-          li.className = "menu-item";
+          li.className = "menu-item" + (openDishIds.has(item.id) ? " open" : "");
 
-          const hasRecipe = Array.isArray(item.ing) && Array.isArray(item.steps);
+          const hasRecipe = (item.ing && item.ing.length) || (item.steps && item.steps.length);
           const row = document.createElement("div");
           row.className = "menu-row";
-          row.innerHTML = `<span>${item.name}</span>`;
+
+          const titleSpan = document.createElement("span");
+          titleSpan.textContent = item.name;
+          row.appendChild(titleSpan);
+
+          const actions = document.createElement("div");
+          actions.className = "menu-actions";
 
           if (hasRecipe) {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "recipe-toggle";
-            btn.setAttribute("aria-expanded", "false");
             btn.textContent = "Рецепт";
-
             btn.addEventListener("click", () => {
               const isOpen = li.classList.toggle("open");
-              btn.setAttribute("aria-expanded", String(isOpen));
+              if (isOpen) openDishIds.add(item.id);
+              else openDishIds.delete(item.id);
             });
+            actions.appendChild(btn);
+          }
 
-            row.appendChild(btn);
-            li.appendChild(row);
+          const del = document.createElement("button");
+          del.type = "button";
+          del.className = "del-btn";
+          del.title = "Удалить блюдо";
+          del.textContent = "×";
+          del.addEventListener("click", () => deleteDish(item));
+          actions.appendChild(del);
 
+          row.appendChild(actions);
+          li.appendChild(row);
+
+          if (hasRecipe) {
             const body = document.createElement("div");
             body.className = "inline-recipe";
+            const ingHtml = (item.ing || [])
+              .map((i) => (i.endsWith(":") ? `<li class="ing-group">${i}</li>` : `<li>${i}</li>`))
+              .join("");
+            const stepsHtml = (item.steps || []).map((s) => `<li>${s}</li>`).join("");
             body.innerHTML = `
-              <h4>Ингредиенты</h4>
-              <ul>${item.ing.map(i => i.endsWith(":") ? `<li class="ing-group">${i}</li>` : `<li>${i}</li>`).join("")}</ul>
-              <h4>Шаги</h4>
-              <ol>${item.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+              ${ingHtml ? `<h4>Ингредиенты</h4><ul>${ingHtml}</ul>` : ""}
+              ${stepsHtml ? `<h4>Шаги</h4><ol>${stepsHtml}</ol>` : ""}
             `;
             li.appendChild(body);
-          } else {
-            li.appendChild(row);
           }
 
           ul.appendChild(li);
-        });
+        }
 
         card.appendChild(ul);
         container.appendChild(card);
-      });
+      }
     }
 
-    // ---------- Render Shopping ----------
+    // Render Shopping
     function renderShopping() {
       const container = document.getElementById("shopping-container");
       container.innerHTML = "";
 
-      const allGroups = [...SHOPPING_DATA];
-      if (customItems.length) {
-        allGroups.push({ cat: "➕ Свои", items: customItems });
+      const grouped = new Map();
+      for (const c of SHOP_CAT_ORDER) grouped.set(c, []);
+
+      for (const s of state.shopping) {
+        const cat = s.shop_cat || "🥫 Бакалея и прочее";
+        if (!grouped.has(cat)) grouped.set(cat, []);
+        grouped.get(cat).push({ id: s.id, name: s.name, note: s.note, isCustom: false });
+      }
+      for (const c of state.customItems) {
+        grouped.get("➕ Свои").push({ id: c.id, name: c.name, note: "", isCustom: true });
       }
 
       let total = 0, done = 0;
 
-      allGroups.forEach(group => {
-        const visibleItems = group.items.filter(item => {
-          const isDone = !!shopChecked[item.id];
+      for (const [cat, items] of grouped.entries()) {
+        const visible = items.filter((item) => {
+          const isDone = Boolean(state.checks["shop:" + item.id]);
           total++;
           if (isDone) done++;
           if (shopFilter === "left") return !isDone;
           if (shopFilter === "done") return isDone;
           return true;
         });
-
-        if (!visibleItems.length) return;
+        if (!visible.length) continue;
 
         const card = document.createElement("div");
         card.className = "card";
-        card.innerHTML = `<h3 class="card-title">${group.cat}</h3>`;
+        card.innerHTML = `<h3 class="card-title">${cat}</h3>`;
 
         const list = document.createElement("div");
         list.className = "check-list";
 
-        visibleItems.forEach(item => {
-          const isDone = !!shopChecked[item.id];
+        for (const item of visible) {
+          const key = "shop:" + item.id;
+          const isDone = Boolean(state.checks[key]);
           const label = document.createElement("label");
           label.className = "check-item" + (isDone ? " done" : "");
           label.innerHTML = `
@@ -993,67 +899,58 @@
             <span class="check-text">${item.name}${item.note ? `<span class="check-meta">${item.note}</span>` : ""}</span>
           `;
           label.querySelector("input").addEventListener("change", (e) => {
-            shopChecked[item.id] = e.target.checked;
-            save(LS_SHOP, shopChecked);
-            renderShopping();
+            toggleCheck(key, e.target.checked);
           });
+          if (item.isCustom) {
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "del-btn";
+            del.textContent = "×";
+            del.addEventListener("click", (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              deleteCustomItem(item.id);
+            });
+            label.appendChild(del);
+          }
           list.appendChild(label);
-        });
+        }
 
         card.appendChild(list);
         container.appendChild(card);
-      });
+      }
 
       document.getElementById("shop-stats").textContent = `Куплено ${done} из ${total}`;
-      document.getElementById("shop-progress").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+      document.getElementById("shop-progress").style.width = total
+        ? `${Math.round((done / total) * 100)}%`
+        : "0%";
     }
 
-    document.querySelectorAll("[data-filter]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        shopFilter = btn.dataset.filter;
-        renderShopping();
-      });
-    });
-
-    document.getElementById("reset-shop").addEventListener("click", () => {
-      shopChecked = {};
-      save(LS_SHOP, shopChecked);
-      renderShopping();
-    });
-
-    document.getElementById("add-item-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const input = document.getElementById("new-item-input");
-      const val = input.value.trim();
-      if (!val) return;
-      customItems.push({ id: "c_" + Date.now(), name: val });
-      save(LS_CUSTOM, customItems);
-      input.value = "";
-      renderShopping();
-    });
-
-    // ---------- Render Plan ----------
+    // Render Plan
     function renderPlan() {
       const container = document.getElementById("plan-container");
       container.innerHTML = "";
       let total = 0, done = 0;
 
-      PLAN_DATA.forEach(block => {
+      for (const stageKey of Object.keys(STAGE_META)) {
+        const steps = state.plan.filter((p) => p.stage === stageKey);
+        if (!steps.length) continue;
+
+        const meta = STAGE_META[stageKey];
         const card = document.createElement("div");
         card.className = "card";
         card.innerHTML = `
-          <span class="time-chip">${block.time}</span>
-          <h3 class="card-title" style="margin-bottom:12px;">${block.title}</h3>
+          <span class="time-chip">${meta.time}</span>
+          <h3 class="card-title" style="margin-bottom:12px;">${meta.title}</h3>
         `;
 
         const list = document.createElement("div");
         list.className = "check-list";
 
-        block.steps.forEach(step => {
+        for (const step of steps) {
           total++;
-          const isDone = !!planChecked[step.id];
+          const key = "plan:" + step.id;
+          const isDone = Boolean(state.checks[key]);
           if (isDone) done++;
           const label = document.createElement("label");
           label.className = "check-item" + (isDone ? " done" : "");
@@ -1062,50 +959,278 @@
             <span class="check-text">${step.text}${step.note ? `<span class="check-meta">${step.note}</span>` : ""}</span>
           `;
           label.querySelector("input").addEventListener("change", (e) => {
-            planChecked[step.id] = e.target.checked;
-            save(LS_PLAN, planChecked);
-            renderPlan();
+            toggleCheck(key, e.target.checked);
           });
           list.appendChild(label);
-        });
+        }
 
         card.appendChild(list);
         container.appendChild(card);
-      });
+      }
 
       document.getElementById("plan-stats").textContent = `Готово ${done} из ${total}`;
-      document.getElementById("plan-progress").style.width = total ? `${Math.round((done / total) * 100)}%` : "0%";
+      document.getElementById("plan-progress").style.width = total
+        ? `${Math.round((done / total) * 100)}%`
+        : "0%";
     }
 
-    document.getElementById("reset-plan").addEventListener("click", () => {
-      planChecked = {};
-      save(LS_PLAN, planChecked);
+    function renderAll() {
+      renderMenu();
+      renderShopping();
       renderPlan();
+    }
+
+    // Actions
+    async function toggleCheck(key, checked) {
+      state.checks[key] = checked;
+      saveLocal();
+      renderShopping();
+      renderPlan();
+      if (isRemote()) {
+        try {
+          await api("/api/check", {
+            method: "POST",
+            body: JSON.stringify({ key, checked }),
+          });
+        } catch (err) {
+          setSyncStatus("Ошибка сохранения галочки", false);
+        }
+      }
+    }
+
+    async function deleteDish(dish) {
+      if (!confirm(`Удалить «${dish.name}»? Продукты и шаги плана тоже удалятся.`)) return;
+      if (isRemote()) {
+        try {
+          setSyncStatus("Удаление…", true);
+          const data = await api(`/api/dishes/${encodeURIComponent(dish.id)}`, { method: "DELETE" });
+          openDishIds.delete(dish.id);
+          applyServerState(data);
+          setSyncStatus("✓ Синхронизировано с D1", true);
+        } catch (err) {
+          alert("Не удалось удалить: " + err.message);
+        }
+      } else {
+        state.dishes = state.dishes.filter((d) => d.id !== dish.id);
+        state.shopping = state.shopping.filter((s) => s.dish_id !== dish.id);
+        state.plan = state.plan.filter((p) => p.dish_id !== dish.id);
+        saveLocal();
+        renderAll();
+      }
+    }
+
+    async function deleteCustomItem(id) {
+      if (isRemote()) {
+        try {
+          const data = await api(`/api/custom/${encodeURIComponent(id)}`, { method: "DELETE" });
+          applyServerState(data);
+        } catch (err) {
+          alert("Ошибка: " + err.message);
+        }
+      } else {
+        state.customItems = state.customItems.filter((c) => c.id !== id);
+        saveLocal();
+        renderShopping();
+      }
+    }
+
+    // Add Dish UI
+    const addPanel = document.getElementById("add-dish-panel");
+    const previewBox = document.getElementById("preview-box");
+    const aiStatus = document.getElementById("ai-status");
+
+    document.getElementById("toggle-add-btn").addEventListener("click", () => {
+      addPanel.classList.toggle("open");
     });
 
-    // ---------- Router ----------
+    document.getElementById("manual-btn").addEventListener("click", () => {
+      pendingDraft = null;
+      previewBox.classList.add("open");
+      aiStatus.textContent = "Заполните ингредиенты и шаги вручную, затем нажмите «Сохранить».";
+    });
+
+    document.getElementById("cancel-dish-btn").addEventListener("click", () => {
+      previewBox.classList.remove("open");
+      aiStatus.textContent = "";
+      pendingDraft = null;
+    });
+
+    document.getElementById("ai-gen-btn").addEventListener("click", async () => {
+      const name = document.getElementById("dish-name-input").value.trim();
+      const category = document.getElementById("dish-cat-input").value;
+      if (!name) {
+        aiStatus.textContent = "Введите название блюда.";
+        return;
+      }
+      if (!isRemote()) {
+        aiStatus.textContent = "Сначала укажите API_URL вашего Cloudflare Worker в начале скрипта.";
+        previewBox.classList.add("open");
+        return;
+      }
+
+      const btn = document.getElementById("ai-gen-btn");
+      btn.disabled = true;
+      aiStatus.textContent = "⏳ Workers AI подбирает рецепт, продукты и план…";
+
+      try {
+        const res = await api("/api/dishes/generate", {
+          method: "POST",
+          body: JSON.stringify({ name, category }),
+        });
+        pendingDraft = res.draft;
+        document.getElementById("dish-name-input").value = pendingDraft.name;
+        document.getElementById("dish-cat-input").value = pendingDraft.category;
+        document.getElementById("prev-ing").value = (pendingDraft.ing || []).join("\n");
+        document.getElementById("prev-steps").value = (pendingDraft.steps || []).join("\n");
+        if (pendingDraft.plan && pendingDraft.plan[0]?.stage) {
+          document.getElementById("prev-stage").value = pendingDraft.plan[0].stage;
+        }
+        previewBox.classList.add("open");
+        aiStatus.textContent = "✓ Готово! Проверьте и нажмите «Сохранить в меню».";
+      } catch (err) {
+        aiStatus.textContent = "Ошибка ИИ: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("save-dish-btn").addEventListener("click", async () => {
+      const name = document.getElementById("dish-name-input").value.trim();
+      const category = document.getElementById("dish-cat-input").value;
+      const ing = document.getElementById("prev-ing").value.split("\n").map((x) => x.trim()).filter(Boolean);
+      const steps = document.getElementById("prev-steps").value.split("\n").map((x) => x.trim()).filter(Boolean);
+      const stage = document.getElementById("prev-stage").value;
+
+      if (!name) {
+        aiStatus.textContent = "Укажите название блюда.";
+        return;
+      }
+
+      const shopping = pendingDraft?.shopping?.length
+        ? pendingDraft.shopping
+        : ing.map((i) => ({ shop_cat: "🥫 Бакалея и прочее", name: i, note: name }));
+
+      const plan = pendingDraft?.plan?.length
+        ? pendingDraft.plan
+        : [{ stage, text: `Приготовить: ${name}`, note: "" }];
+
+      const payload = { name, category, ing, steps, shopping, plan };
+
+      if (isRemote()) {
+        const btn = document.getElementById("save-dish-btn");
+        btn.disabled = true;
+        try {
+          const data = await api("/api/dishes", {
+            method: "POST",
+            body: JSON.stringify(payload),
+          });
+          applyServerState(data);
+          setSyncStatus("✓ Блюдо сохранено в D1", true);
+        } catch (err) {
+          aiStatus.textContent = "Ошибка сохранения: " + err.message;
+          btn.disabled = false;
+          return;
+        }
+        btn.disabled = false;
+      } else {
+        const id = "d_" + Date.now();
+        state.dishes.push({ id, ...payload });
+        for (const s of shopping) state.shopping.push({ id: "s_" + Math.random().toString(36).slice(2), dish_id: id, ...s });
+        for (const p of plan) state.plan.push({ id: "p_" + Math.random().toString(36).slice(2), dish_id: id, ...p });
+        saveLocal();
+        renderAll();
+      }
+
+      // Reset form
+      document.getElementById("dish-name-input").value = "";
+      document.getElementById("prev-ing").value = "";
+      document.getElementById("prev-steps").value = "";
+      pendingDraft = null;
+      previewBox.classList.remove("open");
+      addPanel.classList.remove("open");
+      aiStatus.textContent = "";
+    });
+
+    // Filters & Custom items
+    document.querySelectorAll("[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-filter]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        shopFilter = btn.dataset.filter;
+        renderShopping();
+      });
+    });
+
+    document.getElementById("reset-shop").addEventListener("click", async () => {
+      if (isRemote()) {
+        const data = await api("/api/reset-checks", { method: "POST", body: JSON.stringify({ scope: "shop" }) });
+        applyServerState(data);
+      } else {
+        for (const k of Object.keys(state.checks)) if (k.startsWith("shop:")) delete state.checks[k];
+        saveLocal();
+        renderShopping();
+      }
+    });
+
+    document.getElementById("reset-plan").addEventListener("click", async () => {
+      if (isRemote()) {
+        const data = await api("/api/reset-checks", { method: "POST", body: JSON.stringify({ scope: "plan" }) });
+        applyServerState(data);
+      } else {
+        for (const k of Object.keys(state.checks)) if (k.startsWith("plan:")) delete state.checks[k];
+        saveLocal();
+        renderPlan();
+      }
+    });
+
+    document.getElementById("add-item-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("new-item-input");
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = "";
+      if (isRemote()) {
+        const data = await api("/api/custom", { method: "POST", body: JSON.stringify({ name: val }) });
+        applyServerState(data);
+      } else {
+        state.customItems.push({ id: "c_" + Date.now(), name: val });
+        saveLocal();
+        renderShopping();
+      }
+    });
+
+    // Router
     function showPage() {
       const hash = (location.hash || "#menu").replace("#", "");
-      const valid = ["menu", "shopping", "plan"];
-      const active = valid.includes(hash) ? hash : "menu";
-
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      const active = ["menu", "shopping", "plan"].includes(hash) ? hash : "menu";
+      document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
       document.getElementById("page-" + active).classList.add("active");
-
-      document.querySelectorAll(".nav a").forEach(a => {
-        a.classList.toggle("active", a.dataset.page === active);
-      });
-
+      document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.page === active));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-
     window.addEventListener("hashchange", showPage);
 
-    // Init
-    renderMenu();
-    renderShopping();
-    renderPlan();
-    showPage();
+    // Boot
+    async function init() {
+      loadLocal();
+      renderAll();
+      showPage();
+
+      if (!isRemote()) {
+        setSyncStatus("Локальный режим (укажите API_URL для D1 + AI)", false);
+        return;
+      }
+
+      try {
+        const data = await api("/api/menu");
+        applyServerState(data);
+        setSyncStatus("✓ Синхронизировано с Cloudflare D1", true);
+      } catch (err) {
+        setSyncStatus("Нет связи с Worker (офлайн-копия)", false);
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
