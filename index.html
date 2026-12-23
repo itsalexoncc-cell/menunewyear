@@ -737,6 +737,32 @@
       font-size: 13.5px;
       color: var(--muted);
     }
+    .vote-my-choice {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: var(--emerald);
+      font-size: 15px;
+      font-weight: 800;
+      animation: fadeSlide 0.2s ease;
+    }
+    .vote-my-choice.open { display: flex; }
+    .green-thumb {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      background: rgba(74, 222, 128, 0.22);
+      color: #4ade80;
+    }
   </style>
 </head>
 <body>
@@ -818,8 +844,17 @@
           </div>
         </div>
 
-        <!-- Poll Toggle & Builder -->
-        <div class="poll-switch-row">
+      </div>
+
+      <div class="menu-grid" id="menu-container"></div>
+
+      <div class="step-footer">
+        <span></span>
+        <a href="#shopping" class="primary">Покупки →</a>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <div class="poll-switch-row" style="margin-top:0;padding-top:0;border-top:none;">
           <label class="switch-label" for="poll-toggle">
             <span class="switch">
               <input type="checkbox" id="poll-toggle" />
@@ -843,13 +878,6 @@
           </div>
           <p class="ai-hint" id="poll-status"></p>
         </div>
-      </div>
-
-      <div class="menu-grid" id="menu-container"></div>
-
-      <div class="step-footer">
-        <span></span>
-        <a href="#shopping" class="primary">Покупки →</a>
       </div>
     </section>
 
@@ -921,6 +949,14 @@
       <div class="vote-footer">
         <span id="poll-total-votes">Всего голосов: 0</span>
         <span id="poll-vote-hint">Нажмите, чтобы выбрать</span>
+      </div>
+      <div class="vote-my-choice" id="poll-my-choice">
+        <span class="green-thumb" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+          </svg>
+        </span>
+        <span id="poll-my-choice-text"></span>
       </div>
     </div>
   </div>
@@ -1323,6 +1359,17 @@
 
         document.getElementById("poll-total-votes").textContent = `Всего голосов: ${total}`;
         document.getElementById("poll-vote-hint").textContent = myChoice ? "Ваш голос учтён" : "Нажмите, чтобы выбрать";
+
+        const myChoiceEl = document.getElementById("poll-my-choice");
+        const myChoiceText = document.getElementById("poll-my-choice-text");
+        const chosenOpt = myChoice ? poll.options.find((o) => o.id === myChoice) : null;
+        if (chosenOpt) {
+          myChoiceText.textContent = `Вы проголосовали за: ${chosenOpt.label}`;
+          myChoiceEl.classList.add("open");
+        } else {
+          myChoiceText.textContent = "";
+          myChoiceEl.classList.remove("open");
+        }
 
         // Automatically open modal once per published poll when visitor enters
         if (pollAutoShownId !== poll.id) {
