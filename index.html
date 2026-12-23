@@ -618,9 +618,8 @@
     /* Active poll reopen banner */
     .poll-banner {
       display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
       padding: 14px 16px;
       margin-bottom: 16px;
       border-radius: var(--radius-lg);
@@ -631,6 +630,47 @@
       box-shadow: var(--shadow);
     }
     .poll-banner.open { display: flex; }
+    .poll-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+    }
+    .poll-banner-votes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+    .poll-banner-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--pill);
+      background: rgba(74, 222, 128, 0.15);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .poll-banner-chip .cnt {
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .poll-banner-total {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--emerald);
+      font-weight: 800;
+    }
 
     /* Voting Modal Overlay */
     .modal-backdrop {
@@ -785,11 +825,14 @@
     </div>
 
     <div class="poll-banner" id="poll-banner">
-      <div>
-        <div style="font-size:12.5px;color:var(--gold);font-weight:800;text-transform:uppercase;">🗳️ Идёт голосование</div>
-        <div id="poll-banner-dish" style="font-size:15.5px;font-weight:800;"></div>
+      <div class="poll-banner-top">
+        <div>
+          <div style="font-size:12.5px;color:var(--gold);font-weight:800;text-transform:uppercase;">🗳️ Идёт голосование</div>
+          <div id="poll-banner-dish" style="font-size:15.5px;font-weight:800;"></div>
+        </div>
+        <button class="btn active" id="open-poll-btn" type="button">Голосовать</button>
       </div>
-      <button class="btn active" id="open-poll-btn" type="button">Голосовать</button>
+      <div class="poll-banner-votes" id="poll-banner-votes"></div>
     </div>
 
     <!-- PAGE 1: MENU -->
@@ -950,14 +993,7 @@
         <span id="poll-total-votes">Всего голосов: 0</span>
         <span id="poll-vote-hint">Нажмите, чтобы выбрать</span>
       </div>
-      <div class="vote-my-choice" id="poll-my-choice">
-        <span class="green-thumb" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
-          </svg>
-        </span>
-        <span id="poll-my-choice-text"></span>
-      </div>
+
     </div>
   </div>
 
@@ -1358,21 +1394,17 @@
         }
 
         document.getElementById("poll-total-votes").textContent = `Всего голосов: ${total}`;
-        document.getElementById("poll-vote-hint").textContent = myChoice ? "Ваш голос учтён" : "Нажмите, чтобы выбрать";
+        document.getElementById("poll-vote-hint").textContent = myChoice ? "Нажмите, чтобы изменить" : "Нажмите, чтобы выбрать";
 
-        const myChoiceEl = document.getElementById("poll-my-choice");
-        const myChoiceText = document.getElementById("poll-my-choice-text");
-        const chosenOpt = myChoice ? poll.options.find((o) => o.id === myChoice) : null;
-        if (chosenOpt) {
-          myChoiceText.textContent = `Вы проголосовали за: ${chosenOpt.label}`;
-          myChoiceEl.classList.add("open");
-        } else {
-          myChoiceText.textContent = "";
-          myChoiceEl.classList.remove("open");
-        }
+        const bannerVotes = document.getElementById("poll-banner-votes");
+        const thumbSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21h4V9H2v12zm20-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>`;
+        const chipsHtml = poll.options
+          .map((o) => `<span class="poll-banner-chip">${o.label}: <span class="cnt">${Number(o.votes || 0)}</span></span>`)
+          .join("");
+        bannerVotes.innerHTML = `<span class="poll-banner-total">${thumbSvg} ${total}</span>${chipsHtml}`;
 
-        // Automatically open modal once per published poll when visitor enters
-        if (pollAutoShownId !== poll.id) {
+        // Auto-open modal only if user hasn't voted yet on this device
+        if (!myChoice && pollAutoShownId !== poll.id) {
           pollAutoShownId = poll.id;
           pollModal.classList.add("open");
         }
