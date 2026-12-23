@@ -538,6 +538,205 @@
       .nav a span.label { font-size: 13.5px; }
       .nav a { flex-direction: column; gap: 3px; padding: 9px 4px; }
     }
+
+    /* Poll Toggle & Builder */
+    .poll-switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .switch-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--glass-border);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.22s ease;
+    }
+    .switch input:checked + .slider {
+      background: linear-gradient(135deg, #f8e2aa, #e8be66);
+      border-color: transparent;
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+      background: #0b1620;
+    }
+    .poll-builder {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(244, 208, 129, 0.35);
+      animation: fadeSlide 0.2s ease;
+    }
+    .poll-builder.open { display: block; }
+    .poll-opt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .poll-opt-row input {
+      padding: 10px 14px;
+      border-radius: var(--pill);
+    }
+
+    /* Active poll reopen banner */
+    .poll-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(244, 208, 129, 0.2), rgba(74, 222, 128, 0.12));
+      border: 1px solid rgba(244, 208, 129, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+    .poll-banner.open { display: flex; }
+
+    /* Voting Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(4, 10, 16, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: fadeSlide 0.2s ease;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 22px 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(16, 36, 48, 0.96), rgba(9, 21, 32, 0.96));
+      border: 1px solid rgba(244, 208, 129, 0.45);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      margin: 4px 0 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .vote-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vote-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.12s ease;
+    }
+    .vote-btn:active { transform: scale(0.99); }
+    .vote-btn.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(244, 208, 129, 0.35);
+    }
+    .vote-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      background: linear-gradient(90deg, rgba(244, 208, 129, 0.28), rgba(74, 222, 128, 0.2));
+      transition: width 0.35s ease;
+      pointer-events: none;
+    }
+    .vote-btn > span { position: relative; z-index: 1; }
+    .vote-count {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .vote-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -557,6 +756,14 @@
         <a href="#shopping" data-page="shopping"><span class="step-num">2</span><span class="label">Покупки</span></a>
         <a href="#plan" data-page="plan"><span class="step-num">3</span><span class="label">План</span></a>
       </nav>
+    </div>
+
+    <div class="poll-banner" id="poll-banner">
+      <div>
+        <div style="font-size:12.5px;color:var(--gold);font-weight:800;text-transform:uppercase;">🗳️ Идёт голосование</div>
+        <div id="poll-banner-dish" style="font-size:15.5px;font-weight:800;"></div>
+      </div>
+      <button class="btn active" id="open-poll-btn" type="button">Голосовать</button>
     </div>
 
     <!-- PAGE 1: MENU -->
@@ -609,6 +816,32 @@
               <button class="btn" id="cancel-dish-btn">Отмена</button>
             </div>
           </div>
+        </div>
+
+        <!-- Poll Toggle & Builder -->
+        <div class="poll-switch-row">
+          <label class="switch-label" for="poll-toggle">
+            <span class="switch">
+              <input type="checkbox" id="poll-toggle" />
+              <span class="slider"></span>
+            </span>
+            <span>🗳️ Окно голосования</span>
+          </label>
+          <button class="btn btn-danger" id="delete-poll-btn" type="button" style="display:none;">Убрать опрос</button>
+        </div>
+
+        <div class="poll-builder" id="poll-builder">
+          <span class="field-label" style="margin-top:0;">Выберите блюдо из меню</span>
+          <select id="poll-dish-select"></select>
+
+          <span class="field-label">Варианты ответа</span>
+          <div id="poll-options-list"></div>
+
+          <div class="pill-group" style="margin-top:10px;">
+            <button class="btn" id="add-poll-opt-btn" type="button">+ Добавить вариант</button>
+            <button class="btn active" id="publish-poll-btn" type="button">Опубликовать</button>
+          </div>
+          <p class="ai-hint" id="poll-status"></p>
         </div>
       </div>
 
@@ -673,6 +906,25 @@
     </section>
   </div>
 
+
+  <!-- Voting Modal -->
+  <div class="modal-backdrop" id="poll-modal" role="dialog" aria-modal="true" aria-labelledby="poll-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="badge" style="margin-bottom:6px;">🗳️ Голосование</span>
+          <h3 class="modal-title" id="poll-modal-title"></h3>
+        </div>
+        <button class="modal-close" id="poll-modal-close" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="vote-list" id="poll-vote-list"></div>
+      <div class="vote-footer">
+        <span id="poll-total-votes">Всего голосов: 0</span>
+        <span id="poll-vote-hint">Нажмите, чтобы выбрать</span>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ======= НАСТРОЙКА: ВСТАВЬТЕ URL ВАШЕГО CLOUDFLARE WORKER =======
     // Например: const API_URL = "https://ny2027-menu-api.ВАШ_СУБДОМЕН.workers.dev";
@@ -722,7 +974,12 @@
       plan: [],
       checks: {},
       customItems: [],
+      poll: null,
     };
+    const LS_VOTES = "ny2027_poll_votes";
+    let myVotes = {};
+    try { myVotes = JSON.parse(localStorage.getItem(LS_VOTES)) || {}; } catch {}
+    let pollAutoShownId = null;
     let shopFilter = "all";
     let pendingDraft = null;
     let openDishIds = new Set();
@@ -768,6 +1025,7 @@
         plan: data.plan || [],
         checks: data.checks || {},
         customItems: data.customItems || [],
+        poll: data.poll || null,
       };
       saveLocal();
       renderAll();
@@ -977,10 +1235,223 @@
         : "0%";
     }
 
+    // ---------- Poll Builder & Voting Modal ----------
+    const pollToggle = document.getElementById("poll-toggle");
+    const pollBuilder = document.getElementById("poll-builder");
+    const pollDishSelect = document.getElementById("poll-dish-select");
+    const pollOptionsList = document.getElementById("poll-options-list");
+    const pollStatus = document.getElementById("poll-status");
+    const deletePollBtn = document.getElementById("delete-poll-btn");
+    const pollBanner = document.getElementById("poll-banner");
+    const pollModal = document.getElementById("poll-modal");
+
+    function addPollOptionRow(value = "") {
+      const row = document.createElement("div");
+      row.className = "poll-opt-row";
+      row.innerHTML = `<input type="text" placeholder="Вариант ответа..." value="${String(value).replace(/"/g, "&quot;")}" />`;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del-btn";
+      del.textContent = "×";
+      del.addEventListener("click", () => {
+        if (pollOptionsList.children.length > 2) row.remove();
+      });
+      row.appendChild(del);
+      pollOptionsList.appendChild(row);
+    }
+
+    function autoFillOptionsFromDish(name) {
+      pollOptionsList.innerHTML = "";
+      if (name && name.includes("/")) {
+        name.split("/").map((p) => p.trim()).filter(Boolean).forEach((part) => addPollOptionRow(part));
+      } else {
+        addPollOptionRow("");
+        addPollOptionRow("");
+      }
+    }
+
+    function renderPollUI() {
+      // Fill dish selector preserving current selection
+      const prevVal = pollDishSelect.value;
+      pollDishSelect.innerHTML = "";
+      for (const d of state.dishes) {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.name;
+        pollDishSelect.appendChild(opt);
+      }
+      if (prevVal && state.dishes.some((d) => d.id === prevVal)) {
+        pollDishSelect.value = prevVal;
+      } else {
+        const sandwich = state.dishes.find((d) => d.name.includes("/"));
+        if (sandwich) pollDishSelect.value = sandwich.id;
+      }
+      if (!pollOptionsList.children.length) {
+        const chosen = state.dishes.find((d) => d.id === pollDishSelect.value);
+        autoFillOptionsFromDish(chosen ? chosen.name : "");
+      }
+
+      // Active poll banner & modal
+      const poll = state.poll;
+      const hasPoll = Boolean(poll && poll.is_active && Array.isArray(poll.options) && poll.options.length >= 2);
+      deletePollBtn.style.display = hasPoll ? "inline-flex" : "none";
+      pollBanner.classList.toggle("open", hasPoll);
+
+      if (hasPoll) {
+        document.getElementById("poll-banner-dish").textContent = poll.dish_name;
+        document.getElementById("poll-modal-title").textContent = poll.dish_name;
+
+        const voteList = document.getElementById("poll-vote-list");
+        voteList.innerHTML = "";
+        const total = poll.options.reduce((sum, o) => sum + Number(o.votes || 0), 0);
+        const myChoice = myVotes[poll.id] || null;
+
+        for (const opt of poll.options) {
+          const votes = Number(opt.votes || 0);
+          const pct = total > 0 ? Math.round((votes / total) * 100) : 0;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vote-btn" + (myChoice === opt.id ? " selected" : "");
+          btn.innerHTML = `
+            <div class="vote-fill" style="width:${pct}%;"></div>
+            <span>${myChoice === opt.id ? "✓ " : ""}${opt.label}</span>
+            <span class="vote-count">${votes} (${pct}%)</span>
+          `;
+          btn.addEventListener("click", () => castVote(poll.id, opt.id));
+          voteList.appendChild(btn);
+        }
+
+        document.getElementById("poll-total-votes").textContent = `Всего голосов: ${total}`;
+        document.getElementById("poll-vote-hint").textContent = myChoice ? "Ваш голос учтён" : "Нажмите, чтобы выбрать";
+
+        // Automatically open modal once per published poll when visitor enters
+        if (pollAutoShownId !== poll.id) {
+          pollAutoShownId = poll.id;
+          pollModal.classList.add("open");
+        }
+      } else {
+        pollModal.classList.remove("open");
+      }
+    }
+
+    async function castVote(pollId, optionId) {
+      const prevOptionId = myVotes[pollId] || null;
+      if (prevOptionId === optionId) return;
+
+      myVotes[pollId] = optionId;
+      localStorage.setItem(LS_VOTES, JSON.stringify(myVotes));
+
+      if (isRemote()) {
+        try {
+          const data = await api("/api/poll/vote", {
+            method: "POST",
+            body: JSON.stringify({ poll_id: pollId, option_id: optionId, prev_option_id: prevOptionId }),
+          });
+          applyServerState(data);
+        } catch (err) {
+          alert("Ошибка голосования: " + err.message);
+        }
+      } else if (state.poll && state.poll.id === pollId) {
+        for (const o of state.poll.options) {
+          if (o.id === prevOptionId) o.votes = Math.max(0, Number(o.votes || 0) - 1);
+          if (o.id === optionId) o.votes = Number(o.votes || 0) + 1;
+        }
+        saveLocal();
+        renderPollUI();
+      }
+    }
+
+    pollToggle.addEventListener("change", () => {
+      pollBuilder.classList.toggle("open", pollToggle.checked);
+      pollStatus.textContent = "";
+    });
+
+    pollDishSelect.addEventListener("change", () => {
+      const chosen = state.dishes.find((d) => d.id === pollDishSelect.value);
+      autoFillOptionsFromDish(chosen ? chosen.name : "");
+    });
+
+    document.getElementById("add-poll-opt-btn").addEventListener("click", () => {
+      addPollOptionRow("");
+    });
+
+    document.getElementById("publish-poll-btn").addEventListener("click", async () => {
+      const dish = state.dishes.find((d) => d.id === pollDishSelect.value);
+      const options = Array.from(pollOptionsList.querySelectorAll("input"))
+        .map((i) => i.value.trim())
+        .filter(Boolean);
+
+      if (!dish || options.length < 2) {
+        pollStatus.textContent = "Выберите блюдо и добавьте минимум 2 варианта.";
+        return;
+      }
+
+      if (isRemote()) {
+        const btn = document.getElementById("publish-poll-btn");
+        btn.disabled = true;
+        pollStatus.textContent = "Публикация…";
+        try {
+          const data = await api("/api/poll", {
+            method: "POST",
+            body: JSON.stringify({ dish_id: dish.id, dish_name: dish.name, options }),
+          });
+          pollAutoShownId = null;
+          applyServerState(data);
+          pollStatus.textContent = "✓ Голосование опубликовано!";
+          pollToggle.checked = false;
+          pollBuilder.classList.remove("open");
+        } catch (err) {
+          pollStatus.textContent = "Ошибка: " + err.message;
+        } finally {
+          btn.disabled = false;
+        }
+      } else {
+        state.poll = {
+          id: "poll_" + Date.now(),
+          dish_id: dish.id,
+          dish_name: dish.name,
+          is_active: true,
+          options: options.map((label, i) => ({ id: "opt_" + i + "_" + Date.now(), label, votes: 0 })),
+        };
+        pollAutoShownId = null;
+        saveLocal();
+        renderPollUI();
+        pollToggle.checked = false;
+        pollBuilder.classList.remove("open");
+      }
+    });
+
+    deletePollBtn.addEventListener("click", async () => {
+      if (!confirm("Убрать активное голосование?")) return;
+      if (isRemote()) {
+        try {
+          const data = await api("/api/poll", { method: "DELETE" });
+          applyServerState(data);
+        } catch (err) {
+          alert("Ошибка: " + err.message);
+        }
+      } else {
+        state.poll = null;
+        saveLocal();
+        renderPollUI();
+      }
+    });
+
+    document.getElementById("open-poll-btn").addEventListener("click", () => {
+      pollModal.classList.add("open");
+    });
+    document.getElementById("poll-modal-close").addEventListener("click", () => {
+      pollModal.classList.remove("open");
+    });
+    pollModal.addEventListener("click", (e) => {
+      if (e.target === pollModal) pollModal.classList.remove("open");
+    });
+
     function renderAll() {
       renderMenu();
       renderShopping();
       renderPlan();
+      renderPollUI();
     }
 
     // Actions
