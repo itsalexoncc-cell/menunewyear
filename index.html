@@ -402,11 +402,16 @@
       animation: fadeSlide 0.2s ease;
     }
     .add-dish-panel.open { display: block; }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
+    .form-stack {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .dish-name-big {
+      padding: 15px 16px !important;
+      font-size: 17px !important;
+      min-height: 54px;
     }
     .field-label {
       display: block;
@@ -530,7 +535,6 @@
     }
 
     @media (max-width: 680px) {
-      .form-grid { grid-template-columns: 1fr; }
       .nav a span.label { font-size: 13.5px; }
       .nav a { flex-direction: column; gap: 3px; padding: 9px 4px; }
     }
@@ -569,18 +573,17 @@
         </div>
 
         <div class="add-dish-panel" id="add-dish-panel">
-          <div class="form-grid">
-            <input type="text" id="dish-name-input" placeholder="Например: Салат Цезарь или Жульен" />
+          <div class="form-stack">
             <select id="dish-cat-input">
               <option value="🥂 Закуски">🥂 Закуски</option>
               <option value="🥗 Салаты" selected>🥗 Салаты</option>
               <option value="🔥 Горячее">🔥 Горячее</option>
               <option value="🍊 Десерт и напитки">🍊 Десерт и напитки</option>
             </select>
+            <input type="text" id="dish-name-input" class="dish-name-big" placeholder="Введите название блюда (например: Салат Цезарь)" />
           </div>
           <div class="pill-group">
-            <button class="btn active" id="ai-gen-btn">✨ Подобрать рецепт (ИИ)</button>
-            <button class="btn" id="manual-btn">Заполнить вручную</button>
+            <button class="btn active" id="ai-gen-btn">Добавить</button>
           </div>
           <p class="ai-hint" id="ai-status"></p>
 
@@ -1041,12 +1044,6 @@
 
     document.getElementById("toggle-add-btn").addEventListener("click", () => {
       addPanel.classList.toggle("open");
-    });
-
-    document.getElementById("manual-btn").addEventListener("click", () => {
-      pendingDraft = null;
-      previewBox.classList.add("open");
-      aiStatus.textContent = "Заполните ингредиенты и шаги вручную, затем нажмите «Сохранить».";
     });
 
     document.getElementById("cancel-dish-btn").addEventListener("click", () => {
