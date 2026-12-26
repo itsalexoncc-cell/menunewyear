@@ -881,7 +881,6 @@
             </select>
 
             <div class="pill-group" style="margin-top:12px;">
-              <button class="btn active" id="save-dish-btn">💾 Сохранить в меню</button>
               <button class="btn" id="cancel-dish-btn">Отмена</button>
             </div>
           </div>
@@ -1185,6 +1184,222 @@
       }
     }
 
+    // ---------- Smart Shopping Deduplication & Summing ----------
+    const CANONICAL_PRODUCTS = {
+      "яйцо": "Яйца",
+      "яйца": "Яйца",
+      "яйца куриные": "Яйца",
+      "яйцо куриное": "Яйца",
+      "лук": "Лук",
+      "лук репчатый": "Лук",
+      "репчатый лук": "Лук",
+      "свекла": "Свекла",
+      "свекла вареная": "Свекла",
+      "морковь": "Морковь",
+      "морковка": "Морковь",
+      "картофель": "Картофель",
+      "картошка": "Картофель",
+      "сыр": "Сыр твердый",
+      "сыр твердый": "Сыр твердый",
+      "твердый сыр": "Сыр твердый",
+      "сыр полутвердый": "Сыр твердый",
+      "огурец": "Огурец свежий",
+      "огурцы": "Огурец свежий",
+      "огурец свежий": "Огурец свежий",
+      "свежий огурец": "Огурец свежий",
+      "свежие огурцы": "Огурец свежий",
+      "огурцы свежие": "Огурец свежий",
+      "огурец соленый": "Соленые огурцы",
+      "огурцы соленые": "Соленые огурцы",
+      "соленый огурец": "Соленые огурцы",
+      "соленые огурцы": "Соленые огурцы",
+      "маринованные огурцы": "Соленые огурцы",
+      "помидор": "Помидоры",
+      "помидоры": "Помидоры",
+      "помидор свежий": "Помидоры",
+      "помидоры свежие": "Помидоры",
+      "чеснок": "Чеснок",
+      "майонез": "Майонез",
+      "укроп": "Укроп",
+      "петрушка": "Петрушка",
+      "сметана": "Сметана 20%",
+      "сметана 20%": "Сметана 20%",
+      "куриная грудка": "Куриная грудка",
+      "куриное филе": "Куриная грудка",
+      "филе куриное": "Куриная грудка",
+      "кукуруза": "Кукуруза",
+      "кукуруза консервированная": "Кукуруза",
+      "мандарины": "Мандарины",
+      "мандарин": "Мандарины",
+      "лимон": "Лимон",
+      "лимоны": "Лимон",
+      "авокадо": "Авокадо",
+      "черри": "Черри",
+      "помидоры черри": "Черри",
+    };
+
+    function splitShopName(fullName) {
+      const str = String(fullName || "").trim();
+      const m = str.match(/^(.+?)\s*(?:—|–|(?:\s-\s))\s*(.+)$/);
+      if (m) return { base: m[1].trim(), qty: m[2].trim() };
+      return { base: str, qty: "" };
+    }
+
+    function normalizeProductKey(base) {
+      const cleaned = base
+        .toLowerCase()
+        .replace(/ё/g, "е")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (CANONICAL_PRODUCTS[cleaned]) {
+        return {
+          key: CANONICAL_PRODUCTS[cleaned].toLowerCase().replace(/ё/g, "е"),
+          display: CANONICAL_PRODUCTS[cleaned],
+        };
+      }
+      // Also check without parenthetical notes if there's no "/"
+      if (!cleaned.includes("/")) {
+        const noParen = cleaned.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+        if (CANONICAL_PRODUCTS[noParen]) {
+          return {
+            key: CANONICAL_PRODUCTS[noParen].toLowerCase().replace(/ё/g, "е"),
+            display: CANONICAL_PRODUCTS[noParen],
+          };
+        }
+        return { key: noParen || cleaned, display: base };
+      }
+      return { key: cleaned, display: base };
+    }
+
+    function parseNum(s) {
+      const str = String(s).trim().replace(",", ".");
+      if (str.includes("/")) {
+        const [a, b] = str.split("/").map(Number);
+        if (b) return a / b;
+      }
+      const n = parseFloat(str);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function normalizeUnit(u) {
+      const s = String(u || "").toLowerCase().replace(/ё/g, "е").replace(/\./g, "").trim();
+      if (!s) return "";
+      if (/^(шт|штук|штуки|штука)$/.test(s)) return "шт.";
+      if (/^(г|гр|грамм|грамма|граммов)$/.test(s)) return "г";
+      if (/^(кг|килограмм|килограмма|килограммов)$/.test(s)) return "кг";
+      if (/^(мл|миллилитр|миллилитров)$/.test(s)) return "мл";
+      if (/^(л|литр|литра|литров)$/.test(s)) return "л";
+      if (/^(зуб|зубчик|зубчика|зубчиков)$/.test(s)) return "зуб.";
+      if (/^(пуч|пучок|пучка|пучков)$/.test(s)) return "пуч.";
+      if (/^(ст\s*л|стл|стол\s*л)$/.test(s)) return "ст. л.";
+      if (/^(ч\s*л|чл|чайн\s*л)$/.test(s)) return "ч. л.";
+      if (/^(б|бан|банка|банки|банок)$/.test(s)) return "б.";
+      if (/^(пач|пачка|пачки|пачек|уп|упаковка|упаковки)$/.test(s)) return "уп.";
+      if (/^(гол|головка|головки|головок)$/.test(s)) return "гол.";
+      return u.trim();
+    }
+
+    function parseQty(raw) {
+      const str = String(raw || "").trim();
+      if (!str) return null;
+      const m = str.match(/^(\d+(?:[.,]\d+)?|\d+\/\d+)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*(.*)$/);
+      if (!m) return { raw: str };
+      const min = parseNum(m[1]);
+      const max = m[2] ? parseNum(m[2]) : min;
+      const unit = normalizeUnit(m[3]);
+      if (min === null || !unit) return { raw: str };
+      return { min, max, unit };
+    }
+
+    function fmtNum(n) {
+      const rounded = Math.round(n * 100) / 100;
+      return String(rounded).replace(".", ",");
+    }
+
+    function formatMergedQty(qtys) {
+      const byUnit = new Map();
+      const rawParts = [];
+
+      for (const q of qtys) {
+        if (!q) continue;
+        const parsed = parseQty(q);
+        if (!parsed) continue;
+        if (parsed.raw) {
+          if (!rawParts.some((r) => r.toLowerCase() === parsed.raw.toLowerCase())) {
+            rawParts.push(parsed.raw);
+          }
+          continue;
+        }
+        let { min, max, unit } = parsed;
+        if (unit === "кг") {
+          min *= 1000;
+          max *= 1000;
+          unit = "г";
+        }
+        if (!byUnit.has(unit)) byUnit.set(unit, { min: 0, max: 0 });
+        const acc = byUnit.get(unit);
+        acc.min += min;
+        acc.max += max;
+      }
+
+      const parts = [];
+      for (let [unit, acc] of byUnit.entries()) {
+        let { min, max } = acc;
+        if (unit === "г" && min >= 1000) {
+          min /= 1000;
+          max /= 1000;
+          unit = "кг";
+        }
+        const numStr = min === max ? fmtNum(min) : `${fmtNum(min)}–${fmtNum(max)}`;
+        parts.push(`${numStr} ${unit}`);
+      }
+      parts.push(...rawParts);
+      return parts.join(" + ");
+    }
+
+    function aggregateShopping(items) {
+      const byKey = new Map();
+
+      for (const s of items) {
+        const { base, qty } = splitShopName(s.name);
+        const { key, display } = normalizeProductKey(base);
+        const cat = s.shop_cat || "🥫 Бакалея и прочее";
+
+        if (!byKey.has(key)) {
+          byKey.set(key, {
+            key,
+            display,
+            cat,
+            ids: [],
+            qtys: [],
+            notes: [],
+          });
+        }
+        const entry = byKey.get(key);
+        entry.ids.push(s.id);
+        if (qty) entry.qtys.push(qty);
+        if (s.note) {
+          const noteClean = String(s.note).trim();
+          if (noteClean && !entry.notes.some((n) => n.toLowerCase() === noteClean.toLowerCase())) {
+            entry.notes.push(noteClean);
+          }
+        }
+      }
+
+      const result = [];
+      for (const entry of byKey.values()) {
+        const qtyStr = formatMergedQty(entry.qtys);
+        result.push({
+          ids: entry.ids,
+          cat: entry.cat,
+          name: qtyStr ? `${entry.display} — ${qtyStr}` : entry.display,
+          note: entry.notes.join(", "),
+          isCustom: false,
+        });
+      }
+      return result;
+    }
+
     // Render Shopping
     function renderShopping() {
       const container = document.getElementById("shopping-container");
@@ -1193,20 +1408,20 @@
       const grouped = new Map();
       for (const c of SHOP_CAT_ORDER) grouped.set(c, []);
 
-      for (const s of state.shopping) {
-        const cat = s.shop_cat || "🥫 Бакалея и прочее";
-        if (!grouped.has(cat)) grouped.set(cat, []);
-        grouped.get(cat).push({ id: s.id, name: s.name, note: s.note, isCustom: false });
+      const mergedItems = aggregateShopping(state.shopping);
+      for (const item of mergedItems) {
+        if (!grouped.has(item.cat)) grouped.set(item.cat, []);
+        grouped.get(item.cat).push(item);
       }
       for (const c of state.customItems) {
-        grouped.get("➕ Свои").push({ id: c.id, name: c.name, note: "", isCustom: true });
+        grouped.get("➕ Свои").push({ ids: [c.id], id: c.id, name: c.name, note: "", isCustom: true });
       }
 
       let total = 0, done = 0;
 
       for (const [cat, items] of grouped.entries()) {
         const visible = items.filter((item) => {
-          const isDone = Boolean(state.checks["shop:" + item.id]);
+          const isDone = item.ids.every((id) => Boolean(state.checks["shop:" + id]));
           total++;
           if (isDone) done++;
           if (shopFilter === "left") return !isDone;
@@ -1223,8 +1438,8 @@
         list.className = "check-list";
 
         for (const item of visible) {
-          const key = "shop:" + item.id;
-          const isDone = Boolean(state.checks[key]);
+          const keys = item.ids.map((id) => "shop:" + id);
+          const isDone = keys.every((k) => Boolean(state.checks[k]));
           const label = document.createElement("label");
           label.className = "check-item" + (isDone ? " done" : "");
           label.innerHTML = `
@@ -1232,7 +1447,7 @@
             <span class="check-text">${item.name}${item.note ? `<span class="check-meta">${item.note}</span>` : ""}</span>
           `;
           label.querySelector("input").addEventListener("change", (e) => {
-            toggleCheck(key, e.target.checked);
+            toggleChecks(keys, e.target.checked);
           });
           if (item.isCustom) {
             const del = document.createElement("button");
@@ -1534,21 +1749,29 @@
     }
 
     // Actions
-    async function toggleCheck(key, checked) {
-      state.checks[key] = checked;
+    async function toggleChecks(keys, checked) {
+      for (const k of keys) state.checks[k] = checked;
       saveLocal();
       renderShopping();
       renderPlan();
       if (isRemote()) {
         try {
-          await api("/api/check", {
-            method: "POST",
-            body: JSON.stringify({ key, checked }),
-          });
+          await Promise.all(
+            keys.map((key) =>
+              api("/api/check", {
+                method: "POST",
+                body: JSON.stringify({ key, checked }),
+              })
+            )
+          );
         } catch (err) {
           setSyncStatus("Ошибка сохранения галочки", false);
         }
       }
+    }
+
+    async function toggleCheck(key, checked) {
+      return toggleChecks([key], checked);
     }
 
     async function deleteDish(dish) {
@@ -1587,71 +1810,97 @@
       }
     }
 
-    // Add Dish UI
+    // Add Dish UI (одна кнопка: 1-е нажатие — генерация, 2-е нажатие — сохранение в D1)
     const addPanel = document.getElementById("add-dish-panel");
     const previewBox = document.getElementById("preview-box");
     const aiStatus = document.getElementById("ai-status");
+    const mainAddBtn = document.getElementById("ai-gen-btn");
+    let draftReady = false;
+    let isDishBusy = false;
+
+    function resetDishForm(closePanel = false) {
+      document.getElementById("dish-name-input").value = "";
+      document.getElementById("prev-ing").value = "";
+      document.getElementById("prev-steps").value = "";
+      pendingDraft = null;
+      draftReady = false;
+      previewBox.classList.remove("open");
+      mainAddBtn.textContent = "Добавить";
+      aiStatus.textContent = "";
+      if (closePanel) addPanel.classList.remove("open");
+    }
 
     document.getElementById("toggle-add-btn").addEventListener("click", () => {
       addPanel.classList.toggle("open");
     });
 
     document.getElementById("cancel-dish-btn").addEventListener("click", () => {
-      previewBox.classList.remove("open");
-      aiStatus.textContent = "";
-      pendingDraft = null;
+      resetDishForm(false);
     });
 
-    document.getElementById("ai-gen-btn").addEventListener("click", async () => {
+    mainAddBtn.addEventListener("click", async () => {
+      if (isDishBusy) return;
+
       const name = document.getElementById("dish-name-input").value.trim();
       const category = document.getElementById("dish-cat-input").value;
+
       if (!name) {
         aiStatus.textContent = "Введите название блюда.";
         return;
       }
-      if (!isRemote()) {
-        aiStatus.textContent = "Сначала укажите API_URL вашего Cloudflare Worker в начале скрипта.";
-        previewBox.classList.add("open");
+
+      // ШАГ 1: Блюдо ещё не сгенерировано -> генерируем через ИИ
+      if (!draftReady) {
+        if (!isRemote()) {
+          aiStatus.textContent = "Сначала укажите API_URL вашего Cloudflare Worker в начале скрипта.";
+          previewBox.classList.add("open");
+          draftReady = true;
+          mainAddBtn.textContent = "✓ Добавить в меню";
+          return;
+        }
+
+        isDishBusy = true;
+        mainAddBtn.disabled = true;
+        mainAddBtn.textContent = "Подбираем…";
+        aiStatus.textContent = "⏳ Workers AI подбирает рецепт, продукты и план…";
+
+        try {
+          const res = await api("/api/dishes/generate", {
+            method: "POST",
+            body: JSON.stringify({ name, category }),
+          });
+          pendingDraft = res.draft;
+          document.getElementById("dish-name-input").value = pendingDraft.name;
+          document.getElementById("dish-cat-input").value = pendingDraft.category;
+          document.getElementById("prev-ing").value = (pendingDraft.ing || []).join("\n");
+          document.getElementById("prev-steps").value = (pendingDraft.steps || []).join("\n");
+          if (pendingDraft.plan && pendingDraft.plan[0]?.stage) {
+            document.getElementById("prev-stage").value = pendingDraft.plan[0].stage;
+          }
+          previewBox.classList.add("open");
+          draftReady = true;
+          mainAddBtn.textContent = "✓ Добавить в меню";
+          aiStatus.textContent = "✓ Рецепт готов! Проверьте и нажмите «Добавить в меню» ещё раз для сохранения.";
+        } catch (err) {
+          mainAddBtn.textContent = "Добавить";
+          aiStatus.textContent = "Ошибка ИИ: " + err.message;
+        } finally {
+          isDishBusy = false;
+          mainAddBtn.disabled = false;
+        }
         return;
       }
 
-      const btn = document.getElementById("ai-gen-btn");
-      btn.disabled = true;
-      aiStatus.textContent = "⏳ Workers AI подбирает рецепт, продукты и план…";
-
-      try {
-        const res = await api("/api/dishes/generate", {
-          method: "POST",
-          body: JSON.stringify({ name, category }),
-        });
-        pendingDraft = res.draft;
-        document.getElementById("dish-name-input").value = pendingDraft.name;
-        document.getElementById("dish-cat-input").value = pendingDraft.category;
-        document.getElementById("prev-ing").value = (pendingDraft.ing || []).join("\n");
-        document.getElementById("prev-steps").value = (pendingDraft.steps || []).join("\n");
-        if (pendingDraft.plan && pendingDraft.plan[0]?.stage) {
-          document.getElementById("prev-stage").value = pendingDraft.plan[0].stage;
-        }
-        previewBox.classList.add("open");
-        aiStatus.textContent = "✓ Готово! Проверьте и нажмите «Сохранить в меню».";
-      } catch (err) {
-        aiStatus.textContent = "Ошибка ИИ: " + err.message;
-      } finally {
-        btn.disabled = false;
+      // ШАГ 2: Блюдо уже сгенерировано -> сохраняем в D1 (с защитой от дублей)
+      const normName = name.toLowerCase();
+      if (state.dishes.some((d) => String(d.name || "").trim().toLowerCase() === normName)) {
+        aiStatus.textContent = "Такое блюдо уже есть в меню.";
+        return;
       }
-    });
 
-    document.getElementById("save-dish-btn").addEventListener("click", async () => {
-      const name = document.getElementById("dish-name-input").value.trim();
-      const category = document.getElementById("dish-cat-input").value;
       const ing = document.getElementById("prev-ing").value.split("\n").map((x) => x.trim()).filter(Boolean);
       const steps = document.getElementById("prev-steps").value.split("\n").map((x) => x.trim()).filter(Boolean);
       const stage = document.getElementById("prev-stage").value;
-
-      if (!name) {
-        aiStatus.textContent = "Укажите название блюда.";
-        return;
-      }
 
       const shopping = pendingDraft?.shopping?.length
         ? pendingDraft.shopping
@@ -1664,8 +1913,9 @@
       const payload = { name, category, ing, steps, shopping, plan };
 
       if (isRemote()) {
-        const btn = document.getElementById("save-dish-btn");
-        btn.disabled = true;
+        isDishBusy = true;
+        mainAddBtn.disabled = true;
+        mainAddBtn.textContent = "Сохраняем…";
         try {
           const data = await api("/api/dishes", {
             method: "POST",
@@ -1673,12 +1923,27 @@
           });
           applyServerState(data);
           setSyncStatus("✓ Блюдо сохранено в D1", true);
+          resetDishForm(true);
         } catch (err) {
-          aiStatus.textContent = "Ошибка сохранения: " + err.message;
-          btn.disabled = false;
-          return;
+          // Если сеть моргнула (Failed to fetch), проверяем D1 — возможно, блюдо уже сохранилось
+          try {
+            const checkData = await api("/api/menu");
+            const alreadySaved = (checkData.dishes || []).some(
+              (d) => String(d.name || "").trim().toLowerCase() === normName
+            );
+            if (alreadySaved) {
+              applyServerState(checkData);
+              setSyncStatus("✓ Блюдо сохранено в D1", true);
+              resetDishForm(true);
+              return;
+            }
+          } catch {}
+          aiStatus.textContent = "Ошибка сохранения: " + err.message + ". Нажмите ещё раз.";
+          mainAddBtn.textContent = "✓ Добавить в меню";
+        } finally {
+          isDishBusy = false;
+          mainAddBtn.disabled = false;
         }
-        btn.disabled = false;
       } else {
         const id = "d_" + Date.now();
         state.dishes.push({ id, ...payload });
@@ -1686,16 +1951,8 @@
         for (const p of plan) state.plan.push({ id: "p_" + Math.random().toString(36).slice(2), dish_id: id, ...p });
         saveLocal();
         renderAll();
+        resetDishForm(true);
       }
-
-      // Reset form
-      document.getElementById("dish-name-input").value = "";
-      document.getElementById("prev-ing").value = "";
-      document.getElementById("prev-steps").value = "";
-      pendingDraft = null;
-      previewBox.classList.remove("open");
-      addPanel.classList.remove("open");
-      aiStatus.textContent = "";
     });
 
     // Filters & Custom items
